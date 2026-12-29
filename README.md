@@ -1,27 +1,31 @@
-# OmniRuntime 2026.12.29.6 · 本机设备组件
+# OmniRuntime 2026.12.29.7 · 本机设备组件
 
-通过 [Wave 测试商店](https://wave-test.aicompare.club/store) 或 [Omni EEG Skill 对话安装](https://github.com/Omni-Intel/OmniSkill/releases/tag/omni-eeg-20261229-runtime6) 使用。首次连接时，配套应用会检查并准备所需文件。日常使用无需手动运行安装助手或寻找解压目录。
+[下载 Wave](https://wave-test.aicompare.club/store) 或 [复制 Omni EEG Skill 安装指令](https://github.com/Omni-Intel/OmniSkill#readme)。首次使用时，应用会检查并准备匹配的组件。同一系统用户的多个应用共用采集服务，已有采集不会被强行中断。
 
-- [设备组件包](https://github.com/Omni-Intel/OmniRuntime/releases/download/v2026.12.29.6/OmniRuntime-2026.12.29.6.zip) 供配套宿主自动校验和加载，含设备适配器及固定依赖清单。
-- [API 1.0 开发包](https://github.com/Omni-Intel/OmniRuntime/releases/download/v2026.12.29.6/OmniRuntime-API-1.0-preview.3.zip) 供本机应用接入，解压后先读 GUIDE.md。
-- Apple 芯片 Mac 使用已有官方 CPython 3.12。Windows x64 支持 CPython 3.12 和 3.13。首次准备需要联网获取已锁定的依赖。同一系统用户下复用一个采集服务，已有采集不会被强行中断。
+- [设备组件包](https://github.com/Omni-Intel/OmniRuntime/releases/download/v2026.12.29.7/OmniRuntime-2026.12.29.7.zip) 供应用自动校验和加载，无需手动解压或运行安装助手。
+- [API 1.0 开发包 preview.4](https://github.com/Omni-Intel/OmniRuntime/releases/download/v2026.12.29.7/OmniRuntime-API-1.0-preview.4.zip) 供开发者接入，解压后先读 GUIDE.md。
+- Apple 芯片 Mac 使用 CPython 3.12，Windows x64 支持 CPython 3.12 和 3.13。首次准备需要联网获取已锁定的依赖。
 
-本版为正式分发包，配套 API 开发包仍为 preview.3。请保留系统保护。Wave 尚未完成发行签名与公证。真实设备连接需要受信宿主、对应驱动和系统授权。本次预览的 Wave 暂不具备直接蓝牙采集的发行者身份。虚拟设备和公开回放由用户主动选择。Windows 原生全流程及真实硬件仍待核验。
+## 连接设备
 
-连接前请了解共享范围。同一操作系统用户下的本机应用可读取已共享设备的指标。原始脑电留在本机，游戏控制需要单独授权。结束采集即可停止共享。请勿向助手提供真实脑电、个人资料或公司文件。
+在 Wave 前台主动搜索蓝牙设备。首次搜索需要联网核对[本版本的 Wave 文件摘要](https://github.com/Omni-Intel/OmniRuntime/blob/main/hosts/2026.12.29.7.json)。如果网络中断或客户端版本不匹配，搜索将停止。请检查网络、确认打开的是配套 Wave，再重试。
 
-公开回放署名见包内 musmet/manifest.json。R. Ortner & Guger Technologies (Austria), MUSMET - Multimodal dataset in VR, https://doi.org/10.5281/zenodo.18642655 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ （截取 60 秒供回放）
+搜索不会自动连接。请核对设备型号与标识，主动选择并确认连接，按系统提示授予蓝牙权限。Wave 的设备搜索不依赖发行证书，仍须校验宿主文件和系统权限。请保留系统安全保护。Windows 实机全流程和真实蓝牙设备连接仍待验证。
+
+虚拟设备和公开回放由用户主动选择。同一系统用户下的本机应用可读取已共享设备的指标。原始脑电留在本机，游戏控制需要单独授权。停止采集即可结束共享。请勿向助手提供真实脑电、个人资料或公司文件。
+
+公开回放署名见包内 dist/musmet/manifest.json。R. Ortner & Guger Technologies (Austria), MUSMET - Multimodal dataset in VR, https://doi.org/10.5281/zenodo.18642655 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ （截取 60 秒供回放）
 
 ## SHA-256
 
 ```text
-cae3c2c2cc62fbb172b8a22b336dad93303aeeaf75b225ee3808e1049c079ce7  OmniRuntime-2026.12.29.6.zip
-b52dcc8dc1de32304b74f7e84351103e3d96364d36e4801c6da130ca005f6bd2  OmniRuntime-API-1.0-preview.3.zip
+c50996f7a3c29d342ecd14bc6201e0e7d7963658043341ec6a6b70d6483f8e47  OmniRuntime-2026.12.29.7.zip
+c836c1bae69bb28c80d204745a8161d90de70743dad6e7b01638c04f0216452c  OmniRuntime-API-1.0-preview.4.zip
 ```
 
-# OmniRuntime API 1.0 preview.3
+# OmniRuntime API 1.0 preview.4
 
-本地应用可读取当前系统用户主动共享的设备指标。主程序负责设备操作和界面，SDK 仅连接已经安装的 OmniRuntime 2026.12.29.6。此开发包没有安装向导，不包含解释器或硬件驱动，不会自动采集。
+本地应用可读取当前系统用户主动共享的设备指标。主程序负责设备操作和界面，SDK 仅连接已经安装的 OmniRuntime 2026.12.29.7。此开发包没有安装向导，不包含解释器或硬件驱动，不会自动采集。
 
 ## 选择与已安装组件匹配的目录
 
