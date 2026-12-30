@@ -1,0 +1,18 @@
+{
+  "version": "2026.12.28.8",
+  "protocol": "omni.device-hub/2",
+  "platforms": {
+    "Mac": {
+      "name": "OmniRuntime-Mac-2026.12.28.8.zip",
+      "sha256": "f6fd2b489200302deeea97bfffa4d2fe2cf40bba087d4b0177551c0c97997c4b",
+      "manifest": "87daa29401835fb6fb43d5abeefbb01a3f24b9cdd954648695bce9a6f8062502",
+      "size": 25153352
+    },
+    "Windows": {
+      "name": "OmniRuntime-Windows-2026.12.28.8.zip",
+      "sha256": "f90e8ee22f8c0ad37f7d378f56f4376ade01a2830a5f1eabfe8d08959d825839",
+      "manifest": "5d32129ebd611d7704a9e4b793103520429121566bb77befee3177ad2c0ca2bf",
+      "size": 24108553
+    }
+  }
+}

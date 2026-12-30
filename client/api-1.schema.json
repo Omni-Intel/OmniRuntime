@@ -1,0 +1,1013 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Omni local application API 1.0",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/request"
+    },
+    {
+      "$ref": "#/definitions/response"
+    }
+  ],
+  "definitions": {
+    "request": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "api",
+            "id",
+            "method",
+            "params"
+          ],
+          "properties": {
+            "api": {
+              "enum": [
+                "1.0"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "method": {
+              "enum": [
+                "runtime.negotiate"
+              ]
+            },
+            "params": {
+              "type": "object",
+              "required": [
+                "versions"
+              ],
+              "properties": {
+                "versions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "maxItems": 128
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "api",
+            "id",
+            "method",
+            "params"
+          ],
+          "properties": {
+            "api": {
+              "enum": [
+                "1.0"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "method": {
+              "enum": [
+                "devices.connect",
+                "devices.confirmMapping",
+                "devices.scan.status",
+                "devices.scan.results",
+                "devices.scan.cancel"
+              ]
+            },
+            "params": {
+              "type": "object",
+              "required": [
+                "key"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "api",
+            "id",
+            "method",
+            "params"
+          ],
+          "properties": {
+            "api": {
+              "enum": [
+                "1.0"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "method": {
+              "enum": [
+                "sessions.open",
+                "streams.subscribe"
+              ]
+            },
+            "params": {
+              "type": "object",
+              "required": [
+                "key"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*){2,6}/[0-9]{1,5}\\.[0-9]{1,5}\\.[0-9]{1,5}/[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "api",
+            "id",
+            "method",
+            "params"
+          ],
+          "properties": {
+            "api": {
+              "enum": [
+                "1.0"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "method": {
+              "enum": [
+                "streams.next"
+              ]
+            },
+            "params": {
+              "type": "object",
+              "required": [
+                "key"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*){2,6}/[0-9]{1,5}\\.[0-9]{1,5}\\.[0-9]{1,5}/[0-9a-f]{64}$"
+                },
+                "subscription": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                },
+                "after": {
+                  "type": "integer",
+                  "minimum": -1,
+                  "maximum": 9007199254740991
+                },
+                "wait_ms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 500
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "api",
+            "id",
+            "method",
+            "params"
+          ],
+          "properties": {
+            "api": {
+              "enum": [
+                "1.0"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "method": {
+              "enum": [
+                "streams.unsubscribe"
+              ]
+            },
+            "params": {
+              "type": "object",
+              "required": [
+                "key",
+                "subscription"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*){2,6}/[0-9]{1,5}\\.[0-9]{1,5}\\.[0-9]{1,5}/[0-9a-f]{64}$"
+                },
+                "subscription": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "api",
+            "id",
+            "method",
+            "params"
+          ],
+          "properties": {
+            "api": {
+              "enum": [
+                "1.0"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "method": {
+              "enum": [
+                "permissions.request"
+              ]
+            },
+            "params": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "key",
+                    "consent",
+                    "purpose",
+                    "scopes"
+                  ],
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*){2,6}/[0-9]{1,5}\\.[0-9]{1,5}\\.[0-9]{1,5}/[0-9a-f]{64}$"
+                    },
+                    "consent": {
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "ttl_seconds": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 900
+                    },
+                    "scopes": {
+                      "enum": [
+                        [
+                          "control.read"
+                        ]
+                      ]
+                    },
+                    "purpose": {
+                      "enum": [
+                        "play"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "key",
+                    "consent",
+                    "purpose",
+                    "scopes",
+                    "metrics",
+                    "metric_version"
+                  ],
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*){2,6}/[0-9]{1,5}\\.[0-9]{1,5}\\.[0-9]{1,5}/[0-9a-f]{64}$"
+                    },
+                    "consent": {
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "ttl_seconds": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 900
+                    },
+                    "scopes": {
+                      "enum": [
+                        [
+                          "metrics.read"
+                        ]
+                      ]
+                    },
+                    "purpose": {
+                      "enum": [
+                        "feedback"
+                      ]
+                    },
+                    "metrics": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "signal.screen",
+                          "alpha.share",
+                          "alpha.delta"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 3,
+                      "uniqueItems": true,
+                      "contains": {
+                        "enum": [
+                          "signal.screen"
+                        ]
+                      }
+                    },
+                    "metric_version": {
+                      "enum": [
+                        "1.0"
+                      ]
+                    },
+                    "model": {
+                      "enum": [
+                        "A",
+                        "B"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "api",
+            "id",
+            "method",
+            "params"
+          ],
+          "properties": {
+            "api": {
+              "enum": [
+                "1.0"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "method": {
+              "enum": [
+                "devices.forget",
+                "devices.history",
+                "devices.list",
+                "devices.quality",
+                "devices.release",
+                "devices.scan.start",
+                "devices.status",
+                "metrics.list",
+                "permissions.revoke",
+                "runtime.capabilities",
+                "runtime.health",
+                "sessions.close"
+              ]
+            },
+            "params": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "api",
+            "id",
+            "method",
+            "params"
+          ],
+          "properties": {
+            "api": {
+              "enum": [
+                "1.0"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "method": {
+              "enum": [
+                "channels.subscribe"
+              ]
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "sites": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 12,
+                        "pattern": "^[A-Z][A-Z0-9]{0,11}$"
+                      },
+                      "uniqueItems": true
+                    },
+                    "minHz": {
+                      "type": "integer",
+                      "minimum": 50,
+                      "maximum": 1000
+                    },
+                    "unit": {
+                      "enum": [
+                        "uV"
+                      ]
+                    },
+                    "reference": {
+                      "enum": [
+                        "device"
+                      ]
+                    },
+                    "quality": {
+                      "enum": [
+                        "valid"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "sites",
+                    "minHz",
+                    "unit",
+                    "reference",
+                    "quality"
+                  ],
+                  "additionalProperties": false
+                },
+                "consent": {
+                  "enum": [
+                    true
+                  ]
+                },
+                "ttl_seconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 300
+                }
+              },
+              "required": [
+                "input",
+                "consent",
+                "ttl_seconds"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "api",
+            "id",
+            "method",
+            "params"
+          ],
+          "properties": {
+            "api": {
+              "enum": [
+                "1.0"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "method": {
+              "enum": [
+                "channels.next",
+                "channels.revoke"
+              ]
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "subscription": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                }
+              },
+              "required": [
+                "subscription"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "metric": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "definition",
+        "unit",
+        "range",
+        "available",
+        "value",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "signal.screen",
+            "alpha.share",
+            "alpha.delta"
+          ]
+        },
+        "version": {
+          "enum": [
+            1
+          ]
+        },
+        "definition": {
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "bool",
+            "ratio",
+            "pp"
+          ]
+        },
+        "range": {
+          "type": "array",
+          "items": {},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "value": {
+          "type": [
+            "null",
+            "boolean",
+            "number"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "control": {
+      "type": "object",
+      "required": [
+        "schema",
+        "metric_version",
+        "source",
+        "sequence",
+        "subscription",
+        "remaining_ms",
+        "abstain",
+        "confidence",
+        "epoch",
+        "generation",
+        "session",
+        "metric",
+        "event_id",
+        "progress",
+        "signal_quality",
+        "state",
+        "value",
+        "hz",
+        "positions"
+      ],
+      "properties": {
+        "schema": {
+          "enum": [
+            "omni.control.v1"
+          ]
+        },
+        "metric_version": {
+          "enum": [
+            "1.0"
+          ]
+        },
+        "source": {
+          "enum": [
+            "virtual",
+            "sdk"
+          ]
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "subscription": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "remaining_ms": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 450
+        },
+        "abstain": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "null"
+        },
+        "epoch": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "session": {
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "relative-alpha-v1"
+          ]
+        },
+        "event_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "progress": {
+          "type": "number"
+        },
+        "signal_quality": {
+          "enum": [
+            "usable",
+            "unusable",
+            "uncertain"
+          ]
+        },
+        "state": {
+          "enum": [
+            "calibrating",
+            "trigger",
+            "idle",
+            "release",
+            "reject",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hz": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "additionalProperties": false
+    },
+    "feedback": {
+      "type": "object",
+      "required": [
+        "schema",
+        "metric_version",
+        "source",
+        "sequence",
+        "subscription",
+        "remaining_ms",
+        "abstain",
+        "confidence",
+        "available",
+        "window_s",
+        "metrics",
+        "baseline",
+        "producer",
+        "input",
+        "signal_quality"
+      ],
+      "properties": {
+        "schema": {
+          "enum": [
+            "omni.metrics.v1"
+          ]
+        },
+        "metric_version": {
+          "enum": [
+            "1.0"
+          ]
+        },
+        "source": {
+          "enum": [
+            "virtual",
+            "replay",
+            "sdk"
+          ]
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "subscription": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "remaining_ms": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3000
+        },
+        "abstain": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "null"
+        },
+        "available": {
+          "enum": [
+            true
+          ]
+        },
+        "window_s": {
+          "enum": [
+            2
+          ]
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/metric"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "baseline": {
+          "enum": [
+            "ready",
+            "collecting",
+            null
+          ]
+        },
+        "producer": {
+          "type": "object",
+          "required": [
+            "id",
+            "version",
+            "calibration"
+          ],
+          "properties": {
+            "id": {
+              "enum": [
+                "A",
+                "B"
+              ]
+            },
+            "version": {},
+            "calibration": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "object",
+          "required": [
+            "hz",
+            "channel",
+            "site",
+            "reference"
+          ],
+          "properties": {
+            "hz": {
+              "type": "number"
+            },
+            "channel": {
+              "type": "string"
+            },
+            "site": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reference": {}
+          },
+          "additionalProperties": false
+        },
+        "signal_quality": {
+          "enum": [
+            "screen_pass"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "CALIBRATING",
+            "DEVICE_BUSY",
+            "DISCONNECTED",
+            "EXPIRED",
+            "IDENTITY_MISMATCH",
+            "INCOMPATIBLE",
+            "INTERNAL",
+            "INVALID_REQUEST",
+            "MAPPING_REQUIRED",
+            "NOT_AUTHORIZED",
+            "NO_NEW_EVENT",
+            "QUALITY_INSUFFICIENT",
+            "REVOKED",
+            "STALE",
+            "UNSUPPORTED"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "response": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "api",
+            "id",
+            "error"
+          ],
+          "properties": {
+            "api": {
+              "enum": [
+                "1.0"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "error": {
+              "$ref": "#/definitions/error"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "api",
+            "id",
+            "result"
+          ],
+          "properties": {
+            "api": {
+              "enum": [
+                "1.0"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "result": {
+              "anyOf": [
+                {
+                  "type": [
+                    "boolean",
+                    "string",
+                    "array",
+                    "null"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "not": {
+                    "properties": {
+                      "schema": {
+                        "enum": [
+                          "omni.metrics.v1",
+                          "omni.control.v1"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "schema"
+                    ]
+                  }
+                },
+                {
+                  "$ref": "#/definitions/control"
+                },
+                {
+                  "$ref": "#/definitions/feedback"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

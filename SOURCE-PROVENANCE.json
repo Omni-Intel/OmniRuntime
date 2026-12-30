@@ -1,0 +1,740 @@
+{
+  "excluded_files": {
+    "AGENTS.md": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/architecture-template.json": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/author_package.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/delivery.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/portable_contract.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/q09-template.json": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/q09.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/shared_p0/check.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/shared_p0/test_check.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/shared_p0/verify_shared.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/test_delivery.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/test_q09_dual.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "ci/test_q09_seal.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "docs/product/ACCEPTANCE.md": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "docs/product/COMMON.md": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "docs/product/DELIVERY.md": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "docs/product/DEVICE_SOURCE.md": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "docs/product/PRODUCT.md": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "docs/product/QUALITY_GATES.md": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "docs/product/SHARED_RUNTIME_P0.md": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "docs/product/SKILL_INSTALL.md": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "installer/v6/release.json": "generated or historical distribution metadata",
+    "installer/v7/out/host/runtime_setup.py": "generated or historical distribution metadata",
+    "installer/v7/out/release.json": "generated or historical distribution metadata",
+    "installer/v7/out/runtime-lock.json": "generated or historical distribution metadata",
+    "runtime/omni-ble-address": "binary / third-party wheel not included",
+    "runtime/vendor/websockets-15.0.1-py3-none-any.whl": "binary / third-party wheel not included",
+    "tests/api_policy.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/api_v1.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/channel_mapping.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/channels_v2.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/contract.cjs": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/guide.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/install.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/ipc/check.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/ipc/identity.c": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/ipc/peer.c": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/open_reader.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/partner_sdk.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/physical_reader.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/preview_wave.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/test_neuro.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/test_reject.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/test_shared.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope",
+    "tests/virtual_signal.py": "internal governance / acceptance evidence or test sources excluded from minimal public scope"
+  },
+  "notes": [
+    "Source-only filtered snapshot, not exact frozen tree or installable artifact.",
+    "Runtime .7 Release and main unchanged. No new archive or binary.",
+    "Excluded binary/wheel needed for existing build/runtime; direct reproducibility not verified.",
+    "Third-party notice files preserved; no new license or claims of rights."
+  ],
+  "parent_distribution_main": "64c5e9a0baec53985a77a63952994dd635bab86a",
+  "r4_manifest_sha256": "107a2f2eb1636b78f1f1bfbed3860b54224b3e8e31bbadd2516b90717de2d05c",
+  "retained_distribution_baseline": [
+    "SHA256SUMS",
+    "hosts/"
+  ],
+  "source_commit": "129d6f6784f772ecb675151ea0ecf17b20552819",
+  "source_files": {
+    "Mac.lock.json": {
+      "sha256": "3711411789a45cd51f50788fac62c572af7f8ae0e2c374b9610fe5e5c706be12",
+      "size": 103583,
+      "source_git_blob": "0f1301723d2ae983b2f8e1d13d196365c0f3631d"
+    },
+    "README.md": {
+      "sha256": "ad94b91f1b5b342f4041671aa20c87269f2900e4f09b8675b8277a5324a0c478",
+      "size": 5704,
+      "source_git_blob": "0e49869d63c675b02857876b25a035c96e255a6f"
+    },
+    "Windows.lock.json": {
+      "sha256": "d1159cc0d1f6ff15e0c558e7c0370589c2efb195a7f75eaeac704c189fe9385d",
+      "size": 35559,
+      "source_git_blob": "3630a31afee33d0c3ccdff8fd5e4bb0fa47f8b8d"
+    },
+    "build.py": {
+      "sha256": "689887e538ae7ce21db67ca970f1a2370967d63bd94379e05d2170cf08291311",
+      "size": 2050,
+      "source_git_blob": "f1b3028f6b1027bdf01196d58713b6f7e515a524"
+    },
+    "client/CHANNELS.md": {
+      "sha256": "0731702641454f3f52d038568658fe34d6dfc93efb896590e67347972e216607",
+      "size": 2761,
+      "source_git_blob": "9dfe61402bad01d927cc0c2037e7fa044501ecb0"
+    },
+    "client/GUIDE.md": {
+      "sha256": "d94f4d7883ac08267c4a5276df5d7ad01c71c215f837fa84b335a0c567181e86",
+      "size": 5243,
+      "source_git_blob": "f9d3cc4def305a5ecdda11a5c22e063d14438ec3"
+    },
+    "client/OmniDevices.swift": {
+      "sha256": "d2bdce15d436bc940da080c47d3b0e7dce6889d350c6909fdfee7e39d9692274",
+      "size": 21362,
+      "source_git_blob": "23f40dcabaa3fccc7c7a12b2bbd2033b354fe110"
+    },
+    "client/SIGNALS.md": {
+      "sha256": "1e57bd674ae7b5d0e9468bf1ba9358141fd5553ed44a1c344bc4defab9b3315d",
+      "size": 4356,
+      "source_git_blob": "51d7adf0984fbb651073b9cdf25f2cfb2876ef4a"
+    },
+    "client/VirtualSignal.swift": {
+      "sha256": "7832bc00b5ae38fc9206feec4f91a005f108964f298e3b6d35890a21d94eac9e",
+      "size": 8445,
+      "source_git_blob": "96d4a1e733e959978f8eef8e86d4473409aa5538"
+    },
+    "client/api-1.schema.json": {
+      "sha256": "7a4fb9e6981e255b2f2c5aa374655c4eb05601a4c225ecd628f7b4227b8bf74d",
+      "size": 24656,
+      "source_git_blob": "57c3421961fdf998da7c216bc18ab9d3b6a7f446"
+    },
+    "client/build_channel_kit.py": {
+      "sha256": "50f8a7fbb938df4b9984ec7d34f976cf54a475985917d9e550543bbe79b2b891",
+      "size": 2692,
+      "source_git_blob": "268bec20bdcc7ca68501d9ab9d68c65af48dc6b7"
+    },
+    "client/build_channel_links.py": {
+      "sha256": "be858e2b4529a4f29cb33633c8b52e565626443260eb1f975d735c3e1ebc4b87",
+      "size": 1697,
+      "source_git_blob": "4436cf1a5a8da39fe81909d5c7bb8c770e1591de"
+    },
+    "client/build_sdk.py": {
+      "sha256": "d3f3e8bece5f6847d12d33d401e6dc4cc0d27ba19b2fe1200ada5147dfbc8a7a",
+      "size": 3269,
+      "source_git_blob": "4e5f460c69958155e008e7fc546668957e90d916"
+    },
+    "client/example.py": {
+      "sha256": "cfeb966266c8f2b9738e0ba9f65c1a6ac67a3286a962cf21c0ddfb592580fc73",
+      "size": 3512,
+      "source_git_blob": "e6bfa1fd8bff1e0382a8732606bc8140bc675771"
+    },
+    "client/omni.py": {
+      "sha256": "de1cc01fcb10f9c7f47fd1ea2b5be8b781c3f3fa6a2a00dc5564341474da35d6",
+      "size": 16859,
+      "source_git_blob": "18f20621d248b448250da14f7520c5976d1a2708"
+    },
+    "client/python_host.py": {
+      "sha256": "1270eb6049cbd789e05940b5d6357dcc5c5b1b24701e7224f0011dfdd43bcb42",
+      "size": 7044,
+      "source_git_blob": "73c59e2e52856e6bd50387512718a2d8f6a2875c"
+    },
+    "client/runtime-lock.json": {
+      "sha256": "556755478ead60d04e877afe8efb2f011b57f528dfc3fd49562710e10269690c",
+      "size": 1321,
+      "source_git_blob": "d31fca1b43daa8e7fa3b1718efa6e5be576c849f"
+    },
+    "client/runtime_link.py": {
+      "sha256": "c88df1671a5a0ce8d88dff47e2fba8a9b8edfe59334ea03d39f7f2961eca12e1",
+      "size": 60738,
+      "source_git_blob": "947fcfce6e185c7b1571777b5c2863bfb7b5f312"
+    },
+    "client/trusted_host.py": {
+      "sha256": "04f813afa3077709a2b874836fc45c8d166ff2164d734936d55d2fa4b2e8ce75",
+      "size": 5754,
+      "source_git_blob": "788aff0553d6089cd5166bdd647c2ecfe57fce38"
+    },
+    "client/virtual-profiles.json": {
+      "sha256": "07d20350e7c655f3f9450026c54d34ad3088dd76d213a1238b3f3af04e4ad3fd",
+      "size": 665,
+      "source_git_blob": "d1e7e76be387b667ee16f2bed28eef935605483b"
+    },
+    "compat/win313/abi.json": {
+      "sha256": "361d0ec937054e6553e5e2a4fadbfbf080e525b6bf470f7b763c80004e537929",
+      "size": 323,
+      "source_git_blob": "4a024cfc4459ad45a3112ee07da759f0498efd41"
+    },
+    "compat/win313/abi_run.py": {
+      "sha256": "e5e7fd689f53e719dd08b1c1d95710cfe09fafd467dc1019339b3c771d9e9a3d",
+      "size": 5177,
+      "source_git_blob": "6c01fa6ff8a93decd0fe5578a84d2d3d0eeec6ad"
+    },
+    "compat/win313/compile313.py": {
+      "sha256": "05f342bccfefb87c771d00bafb7e6a1c3a530b7ef6f72b0b4ce797e9ce379782",
+      "size": 3113,
+      "source_git_blob": "b6ac33bc6199c6460803c1a448c87dcc5143719a"
+    },
+    "compat/win313/cp313-pin.json": {
+      "sha256": "0704420b4cb98495013d57bb5331035c2d47fbc5abc89fad0663679191f8b2a8",
+      "size": 315,
+      "source_git_blob": "e20d8a9c6bddd229584ffa8c06268b929dc6c3c0"
+    },
+    "compat/win313/discovery.py": {
+      "sha256": "ac4bba47e03f2b72dcb2ddce4623390409d3e079d2b1cd47b2d78e9d081a1820",
+      "size": 7922,
+      "source_git_blob": "2e3e434f808b6dce9a32e2c3fe73562459124086"
+    },
+    "compat/win313/prep.py": {
+      "sha256": "a60bd9746ccee5235ad7a921c980dbf669c288f8a70aa8ea0cfe772d32c9fedd",
+      "size": 2330,
+      "source_git_blob": "4f68bd062189e45a7ba93f292655d4a79e0b575f"
+    },
+    "compat/win313/runtime_link.py": {
+      "sha256": "e83d5da018a233daa55b43b3a39c954a71d698a4447172a96cb6d5d620f5a095",
+      "size": 53125,
+      "source_git_blob": "109aa93678244940af12b3f15aa6f1cc922458b6"
+    },
+    "docs/API.md": {
+      "sha256": "a6ea55cc6605c43c3ea62a7d52cc0bec3d3a7ede752b26bcddffec003a9799d3",
+      "size": 9941,
+      "source_git_blob": "2c9f35aa51328f06e5109e299708fb27e8dc0d4e"
+    },
+    "installer/Mac.json": {
+      "sha256": "1d30ec24260383722e10f2f897e6e2d0c9ab46e5fda5535e0950910ea0c5090a",
+      "size": 98489,
+      "source_git_blob": "aa516143b4b4167df82c0c7148d5b1b302c2a6b5"
+    },
+    "installer/README.md": {
+      "sha256": "d492b747d0e833422d8b7702af1d073a808cf20fb8de77b7b5a0ba88057fbf5b",
+      "size": 810,
+      "source_git_blob": "9e7ab66df57036549bca8488d176d5f4ee133d2a"
+    },
+    "installer/Test.swift": {
+      "sha256": "ab5e36f291fad549657454000e1f6d66cdc261aa9e52641f5f5e43b573f6e07b",
+      "size": 343,
+      "source_git_blob": "efcd143c4b27be52866177d8dc33a92e2abcb8b4"
+    },
+    "installer/TestTrust.swift": {
+      "sha256": "babacaefd3cafa0e59ec7929d7978a3bc517aeacd3be2702890683ebac66a4cc",
+      "size": 327,
+      "source_git_blob": "35b939e75c7709cd76b75354a072816b686a9855"
+    },
+    "installer/Windows.json": {
+      "sha256": "4ea3f9dd1202fde853c602a4d63ecf5d44cf43c052fe808c09f89cf3026bf21c",
+      "size": 100677,
+      "source_git_blob": "3b43c36384103b14b581267ab321a697985e9ca7"
+    },
+    "installer/client/runtime-lock.json": {
+      "sha256": "8742cafb6a7006a4d8279f2c2993b0ece2f0764e186e3b12b0e368744de4a6c8",
+      "size": 829,
+      "source_git_blob": "3c9cfea82030dd7f1b4bd08caf2fd954b5bb3b78"
+    },
+    "installer/dependency.py": {
+      "sha256": "fbbbd9e1eb722db00ffcee4d920fafd187072fb6f300ddb4c77eb51ecc920284",
+      "size": 2679,
+      "source_git_blob": "cad325795557de560e83dae4c458d78d8c54053b"
+    },
+    "installer/install_core.py": {
+      "sha256": "8047f4b3737ba20492aac0be8121c1a9fdbacdb799235fabd6b24fb7338a3d75",
+      "size": 5625,
+      "source_git_blob": "363b9fd01cb8a3302c099790f0048f4e503cc78d"
+    },
+    "installer/mac/Setup.swift": {
+      "sha256": "7d2397466f55f6116422cc967b66a6b0243d55617e2b9f81a21980361e1533f2",
+      "size": 5966,
+      "source_git_blob": "198acc6228a4b1d9b735ffc01ed3f5b4b790fc02"
+    },
+    "installer/mac/Trust.swift": {
+      "sha256": "359f98f1709ba281d30fa9f6c07ce456efd3768e4b77ade200292b12b2577032",
+      "size": 8011,
+      "source_git_blob": "21e6b8d3f438fa9d91e073486232b3b5b5428cf8"
+    },
+    "installer/mac/build.sh": {
+      "sha256": "a44e0801f21e04d2f4d402e3376cad07e134c0b022e14d7bf94141f835efea35",
+      "size": 2133,
+      "source_git_blob": "edcb79d6ee39405699dd55995da19e2511f0287a"
+    },
+    "installer/manifests.json": {
+      "sha256": "710a3caec701a616cb50b692f7ee709a8bf4a67dd04eb8fb213a68cac813d6c9",
+      "size": 154,
+      "source_git_blob": "3c29711e26812b69f1b2aa0363c012958c4a0d29"
+    },
+    "installer/payload.sha256": {
+      "sha256": "1c37d56ec89f83cb947ffe632fc67c33f79711cbba424a44dbe94d1c751bc2b6",
+      "size": 78,
+      "source_git_blob": "603f6d5647299718026f6f0ef6592c9dd4f4265a"
+    },
+    "installer/psf.py": {
+      "sha256": "40cb04b5bad9afbba18411a75cf976a20e74982ab560344134107f3b6155a508",
+      "size": 901,
+      "source_git_blob": "46427cd5e85d2891eab37c1657f3d106512980b3"
+    },
+    "installer/psf.sha256": {
+      "sha256": "cbc41af9bbbfceda4101c8ce9a81e95dcb4d5e8fabd0c81f622a9f4a3b6bebd7",
+      "size": 65,
+      "source_git_blob": "e04378787f23c7e24c07de99dbb3fdf9364ee6d3"
+    },
+    "installer/v6/api-guide.md": {
+      "sha256": "938616c4b18965e05d0d0a9f20e977efc33fe96a3aad2d83f0fba1a51119f6bf",
+      "size": 2602,
+      "source_git_blob": "2ae91d7a732b64bd3f625002fac79bd9a23b2a4b"
+    },
+    "installer/v6/builder.py": {
+      "sha256": "b1e4cf0d1dfb47ee960c111fedfe1cc307af52354bc9906ec13a16ac8c2913ab",
+      "size": 9488,
+      "source_git_blob": "a31342b85b038ef969a7194e0a123c9ba312469a"
+    },
+    "installer/v6/core_trials.py": {
+      "sha256": "f9efb1877b0877215ce15ae8a3e7757b8a831a4eddcb3dc6684eaa2fe4732096",
+      "size": 3045,
+      "source_git_blob": "3252a52cd7bcd7c07565e55e4549a4b85a338f39"
+    },
+    "installer/v6/host/runtime_setup.py": {
+      "sha256": "349a38581ac45a910cc52d1049e28a3f8278cf7a8aab01ae35365ff1f843af1b",
+      "size": 27727,
+      "source_git_blob": "28acb8b1e5f6775e1ad55c3ae2dcf7cee1d79e3e"
+    },
+    "installer/v6/ipc_trials.py": {
+      "sha256": "f161e24636a4094dc5673f4cd3e557dbc50cd6f8985cc1c7b30c3f0907ec1ee8",
+      "size": 3780,
+      "source_git_blob": "7209f18b706724413f1908b879312549a1b7cd68"
+    },
+    "installer/v6/local-test.py": {
+      "sha256": "14d4df6111920b1fdb6e6dce226ad807f63383db198ed807150d6617b10e0fae",
+      "size": 2129,
+      "source_git_blob": "bd3fc1037a00117350e9610229b958e31afabbe7"
+    },
+    "installer/v6/makehost.py": {
+      "sha256": "c5ca83ddec38d05b36e0f4ae9815d2627adcc859254808c06d61c1796da9f444",
+      "size": 5436,
+      "source_git_blob": "357854f9438d9df4d711b1d3f2b76ee58855c9f3"
+    },
+    "installer/v6/reader_trials.py": {
+      "sha256": "0f299b83105fb9bdf24ca7e353a279073116a65f679d35c6baa01c829b38003b",
+      "size": 2670,
+      "source_git_blob": "77109bfb57d56c980790478e58ef14ae14778403"
+    },
+    "installer/v6/rebuild.sh": {
+      "sha256": "2781b6d477fbcb21107699261ea52fab8efff6cd31e4b9110bd5e4b5e8259387",
+      "size": 286,
+      "source_git_blob": "5742f03317da34cad1f8aa15fe5acdc3b6cee8b6"
+    },
+    "installer/v6/runtime-lock.json": {
+      "sha256": "20c15dfb4e9dc928c058a5ea5d48b70c96c534572f394cf2cc618d1c2d45724f",
+      "size": 1321,
+      "source_git_blob": "c490381364f945439eda337ac83cf85eb64dab9c"
+    },
+    "installer/v6/sdk_build.py": {
+      "sha256": "ece6285e63f34ac52742b8656ede81d8c5c658dc7d91df0c86029dfbdf734a25",
+      "size": 3924,
+      "source_git_blob": "754cf9bbe52e990834900a62175cb53cf46123ad"
+    },
+    "installer/v6/sdk_trials.py": {
+      "sha256": "dda9786ef3f9a0a7761dd02b02f1bce307d0bac817ffb19a9006ae11684409cf",
+      "size": 1670,
+      "source_git_blob": "0dc0a52cca836937254e5e3410a3478ce226a6b6"
+    },
+    "installer/v6/validation.py": {
+      "sha256": "f2b363b63e289cda3174fe9ca6adc1b8ffd3bcadf5ca9e02848917ac6f218826",
+      "size": 7355,
+      "source_git_blob": "4167b9586dd06de539aee520b0f72b4e1e70b43d"
+    },
+    "installer/v7/api-guide.md": {
+      "sha256": "af2e2c37a893876125a7df33ecc620e3780bfcd0f7f4a46703714c10285a6878",
+      "size": 2602,
+      "source_git_blob": "0f00c581a07b41472e79598c582dfb3034295e05"
+    },
+    "installer/v7/build-input.json": {
+      "sha256": "423e082c8ec91e2dcdd5fb8f6db82435d0bf5898dc7f947be72fecd92a8cb246",
+      "size": 1634,
+      "source_git_blob": "e4bdc94e96663a01fab6af754de25aa52cdd4bf5"
+    },
+    "installer/v7/builder.py": {
+      "sha256": "0451f51b03367cfc46c24c573f27b813775c87fedf4561c64eacc06ab160776c",
+      "size": 11428,
+      "source_git_blob": "1f22a71af0206d686319e77286d935a14a85ee1a"
+    },
+    "installer/v7/makehost.py": {
+      "sha256": "c5ca83ddec38d05b36e0f4ae9815d2627adcc859254808c06d61c1796da9f444",
+      "size": 5436,
+      "source_git_blob": "357854f9438d9df4d711b1d3f2b76ee58855c9f3"
+    },
+    "installer/v7/reproduce.py": {
+      "sha256": "ab409d0aac32e511af092d0a1f49a731c8b176dcdbfae187269a6d0dd8336f78",
+      "size": 12696,
+      "source_git_blob": "a527a4022f4d0f0d831e33479910e2e08ebf6757"
+    },
+    "installer/v7/sdk_build.py": {
+      "sha256": "1334a7751e3aa478ca0b1786044a2bdb529ce8db6db5640ce67e6ef72252e64a",
+      "size": 3940,
+      "source_git_blob": "90fd240742c5a287dc1fb35b0002a6e658f5a236"
+    },
+    "installer/wave/win/windows_host.py": {
+      "sha256": "7962b63e93f2e7b8d1f8ca44945016bc196a05cc2aa673dc83cf75279aaabc9a",
+      "size": 339095,
+      "source_git_blob": "32bead51de26a1b5c9e8518300dc7ca26f9fd56e"
+    },
+    "installer/win/build.py": {
+      "sha256": "c4bc3aeff6dc71101de79cdc38e526331985fe81935871b420f3c8ab3b692097",
+      "size": 2781,
+      "source_git_blob": "08ff69915081e64fff452f9a81fb1e42c4e726c5"
+    },
+    "installer/win/discover.ps1": {
+      "sha256": "3daeb151628578db0acd7ca7e8d0a879d80a3ad909ad99abfe500a759228d7f9",
+      "size": 9754,
+      "source_git_blob": "ed629f54567bbf64500ba8e70a176d3a315f35b9"
+    },
+    "installer/win/errors.json": {
+      "sha256": "ea8006361519055c3f2b88787a25974c82be4cadf83a118312008e33fad14b1a",
+      "size": 1750,
+      "source_git_blob": "cef8cc20e5b8eccb10c0f514a23c356faa4448b5"
+    },
+    "installer/win/launch.ps1": {
+      "sha256": "3cd275a831d3a4f083b294d0d7668075ef646ecc5cf1e5296e7a0201aafcfd4f",
+      "size": 834,
+      "source_git_blob": "84a42339656adac94e4a10aedb23e9ffc43c4031"
+    },
+    "installer/win/python_host.py": {
+      "sha256": "741bf7b7e1d245380e2f084cebdf388d97f5d6b5aff82e92a10f1827e1fe055a",
+      "size": 14747,
+      "source_git_blob": "57f62d9610f489e222ec473a1b9d8f2135143d4f"
+    },
+    "installer/win/setup-windows.ps1": {
+      "sha256": "ff3f31ef0398201d9f0e9caf1e3f1b9a463dfce30a4fbab98a44424adb180993",
+      "size": 15207,
+      "source_git_blob": "d440ca53c8fe01f1f78622b8a57c268083e28993"
+    },
+    "installer/win/setup.c": {
+      "sha256": "1d2f211f50f51befc29652dae302b40f95e23f18112cc95fa6d43dad2f900156",
+      "size": 12562,
+      "source_git_blob": "8aac593e0ee960b4f2e2e0ceeaaf63922cb72780"
+    },
+    "installer/win/verify.py": {
+      "sha256": "45b17992321e9d694dadd308009a0a13c0559be582412231245e11cd5f99eda4",
+      "size": 3585,
+      "source_git_blob": "a0d540d41cb70d63dd1e6fd9219588b40388fc4a"
+    },
+    "origin.json": {
+      "sha256": "b495e3c856ca4916fd08529321436776e883e8e0d38dbbfd7207315092a6bd83",
+      "size": 4124,
+      "source_git_blob": "d8ede77ccb0c08ccf00e4c1bf9083900eb0cfadc"
+    },
+    "runtime/acquisition.py": {
+      "sha256": "e259b5978fe82eadf31ed6f3a83af37102e69d924dc2c84d9adfeda854899817",
+      "size": 23294,
+      "source_git_blob": "86f9bb94fb07847759e8d91967d016b2b8613782"
+    },
+    "runtime/app_profile.py": {
+      "sha256": "73e16dc582824808542d6363eec77460e95fc0fc0d0fae2dab907cd4d618ff56",
+      "size": 2068,
+      "source_git_blob": "06233eeb84551553b847b82eefbbabf248365a2f"
+    },
+    "runtime/brain": {
+      "sha256": "bd04d661aab13a25021c399695ef28f152419bf093181abc8cde9bee409d29f9",
+      "size": 235,
+      "source_git_blob": "159d8321d2527ee5812c1470441be8e23401d594"
+    },
+    "runtime/brain_reference.py": {
+      "sha256": "e059b3e9c2477ac04f1affd26375eea6cc74de2ce575fe621648f119df0575a2",
+      "size": 4165,
+      "source_git_blob": "777e1e28c6b42e89b8ebb698ab1bf9aaa29575da"
+    },
+    "runtime/broker.py": {
+      "sha256": "bd43fdd1681e17bf64b27678dc1072135c43bb09adfc03f527ba5ff571ceb0ef",
+      "size": 12091,
+      "source_git_blob": "babf367ed9fa0dff486eb969172ee8a81e2859fe"
+    },
+    "runtime/device_adapter.py": {
+      "sha256": "96d3ff7640615cc9c5265672bb7dd75f0dbfea699f303d0db83644c6da150208",
+      "size": 10592,
+      "source_git_blob": "df68e1a5391ebfd6351a7004b8ba5c0a154e0e5a"
+    },
+    "runtime/device_profiles.py": {
+      "sha256": "85aeefaf15843b7ef3d7ace2121c578201397d421e6ea198b8f5484f1ef26ed4",
+      "size": 7035,
+      "source_git_blob": "f06114a83a4a768729ebe45a0a1a572d2dd732f7"
+    },
+    "runtime/devices.json": {
+      "sha256": "c3c05c356851b16fb51ef553e4b960bc9bd4ad9f97484e790d19d8534817f44c",
+      "size": 1807,
+      "source_git_blob": "f1f677550b2a32442664b2ca4b02267edd0a8933"
+    },
+    "runtime/devices.py": {
+      "sha256": "c20a456558a0ba4590cf090506743b45c2c1d0282eb408c58dc3b91e152d14c7",
+      "size": 3674,
+      "source_git_blob": "9158a4a3cb0af0b0a889e83a4e6b00509d73f624"
+    },
+    "runtime/devices/schema.json": {
+      "sha256": "95477d9219ce6b4f28f6a9a8ee1b14f99626e68f2d410d2b53de1fa4d4a5fe26",
+      "size": 5626,
+      "source_git_blob": "824ac93fa21251d056e4020210cde40e96334ffb"
+    },
+    "runtime/devices/全域智能/OmniBCI-8CH.v1.json": {
+      "sha256": "e09b0f599312d79938809ca834f24c3e28b834ac47769a88f92ff6185fb23f1e",
+      "size": 630,
+      "source_git_blob": "16392596fbb346c5a704f019be0b45fea3b00163"
+    },
+    "runtime/devices/虚拟公司/MUSMET.v1.json": {
+      "sha256": "7f3b06aee9a7ac6243f3cff92aa778459a8f4bb315583fa26bfc06bd9e7cffd5",
+      "size": 822,
+      "source_git_blob": "e17a83cb593560bf4425723850829f02c5a8297b"
+    },
+    "runtime/devices/虚拟公司/Virtual-8.v1.json": {
+      "sha256": "67e08d125bde1e6f7e99bac8f12460c2ff35d1489844fd33f8c8fb44afdc2d5e",
+      "size": 507,
+      "source_git_blob": "2331817c9f99149b55040959b7128f2d572aee5e"
+    },
+    "runtime/eeg-input.json": {
+      "sha256": "d1b2519ae9d324f7f635d2748ad025abed4e202ab0ec4e33de07e461bdeb4e54",
+      "size": 81,
+      "source_git_blob": "cdeb019e3868a779a2f7d9dfd421275ea601885d"
+    },
+    "runtime/eeg_input.py": {
+      "sha256": "9c9bb226ec4d62fd4e18ad9ddf44131fd7674d174a248e6d8bcd30daa676f0e0",
+      "size": 5423,
+      "source_git_blob": "9262b203cd53bff8c2f9124e839c4526ad493b86"
+    },
+    "runtime/emotion_archive.py": {
+      "sha256": "428cb4849ff34571a422c84f122ded6748b50aba68e6861255487ca815f073fb",
+      "size": 5564,
+      "source_git_blob": "3a59da4e84e5abce7e4bae31c2c1632c0d3d671b"
+    },
+    "runtime/emotion_plan.py": {
+      "sha256": "21ad46149fdf6e39dc6fee105d9d8bc3acc1441a88f62ee4d4dd991fdd21b21e",
+      "size": 7505,
+      "source_git_blob": "d814e001f184dd96ade14a6657696ff572c5ad44"
+    },
+    "runtime/emotion_studio.py": {
+      "sha256": "2d45ed8ca467208c0512dc379e59a890df0144b5a1acecaac389779bb04945e3",
+      "size": 6275,
+      "source_git_blob": "d4070b1285e7d762cfd417cc379e075e9a83cebc"
+    },
+    "runtime/layout_protocol.py": {
+      "sha256": "b7f3129621a82cff88cd8a6a5cf16792823679b7e1095767bfad656a80f1932d",
+      "size": 2129,
+      "source_git_blob": "00b0651b318f03e261d41bfc71983f6cad7ddf03"
+    },
+    "runtime/local_session.py": {
+      "sha256": "4bf84e695844254268b4e60a161f6b73a0176527f9a57a067a801597e2bf988f",
+      "size": 4386,
+      "source_git_blob": "3fb88e500fb069f080583c9e4cd1df0aea81e266"
+    },
+    "runtime/model_manager.py": {
+      "sha256": "26a238bf154bf9912659c8b08d3742a95f93111b9c4ff99076d290b783c7b141",
+      "size": 10603,
+      "source_git_blob": "25918448938110450f8633acdf3356b1b061f2c6"
+    },
+    "runtime/model_profiles.py": {
+      "sha256": "a7d57d2ce86bafc7b632d0858e01555ab3bdf274ff2a2a8b49679d5eb5f345d1",
+      "size": 2264,
+      "source_git_blob": "75f30fbf3f7d3b0503ef57487dc8cbb1e3064b16"
+    },
+    "runtime/models/model.schema.json": {
+      "sha256": "71468feb4d911ec05882f1c0fda098f0cdb1104be663d57e9e1cff2989f9eb63",
+      "size": 2266,
+      "source_git_blob": "46aa8bc55bef6d7695250eaf68fb45ac4dc49104"
+    },
+    "runtime/models/全域智能/relative-alpha-v1.json": {
+      "sha256": "2fc57f98373fbc4141babb8df776d04ec6c77643757a0296347cbf1ae8c02438",
+      "size": 547,
+      "source_git_blob": "db5939d3df9bfd09c4e0f20e8f0647f0a88e1117"
+    },
+    "runtime/neural_memory.py": {
+      "sha256": "98dd10d6f276ac2d6286334fa39cf675f7aa50125922cc80f1634f099e9e1386",
+      "size": 3240,
+      "source_git_blob": "1ad26ea3eb0af0a7fded2716d68b855733152259"
+    },
+    "runtime/neural_state.py": {
+      "sha256": "1a75f8cf085c436b6d73ba1e38c201bf10b20a1bed8eb83a83549c348495a859",
+      "size": 4583,
+      "source_git_blob": "5a36b9ae6ae924d43d02fab9afc9301590027aef"
+    },
+    "runtime/neuro.py": {
+      "sha256": "f661fe992ec603a980b16f4bea483b9d0c70204e6945283cdd815c1db2883dcc",
+      "size": 2675,
+      "source_git_blob": "8e97c916ff1d45132c24c3aec04760a77188c962"
+    },
+    "runtime/neuro_bridge.py": {
+      "sha256": "a40b27ff1a15df0eadaa23228ce2b405fc1f2cb20e4057e2e6d494573dd6845f",
+      "size": 8549,
+      "source_git_blob": "b358e2bb64107ff38bd85246611d78e26ad4e85f"
+    },
+    "runtime/omni_device.py": {
+      "sha256": "c3744e32127ccc257efeb7f97c17697209f65fc8be8601eb3e727464b41c4965",
+      "size": 6401,
+      "source_git_blob": "0980e3979670a3c3fbe842f7b972384a655aef28"
+    },
+    "runtime/omni_encoder.py": {
+      "sha256": "41623130285ef147e9c7af3ef8f7e54e7da10b4698c97cebcddc7a67bcca5433",
+      "size": 5148,
+      "source_git_blob": "a120a94ba797be0ba0a5bd12fe5f3239112e43ae"
+    },
+    "runtime/omni_runtime.py": {
+      "sha256": "31bdd2f9da77deeeff22e0e1c25533dafdec88c30cfb5d5139d931841fda4ed5",
+      "size": 13029,
+      "source_git_blob": "44997fd867632148afe09726f880989eecb06ce5"
+    },
+    "runtime/runtime_app.html": {
+      "sha256": "edeebcc3770e20fe2bf94f78b57e9642638d91af6b60687d8a07e870cba25e32",
+      "size": 1558,
+      "source_git_blob": "032b99dffbaed337b6f071a9cfd7958f9f4eb8dc"
+    },
+    "runtime/runtime_app.py": {
+      "sha256": "d043e8df65ae835c7319dc304f69346cd55f4588788b948f17938b11f25e6fc3",
+      "size": 2620,
+      "source_git_blob": "a4e6c4ccecace94335e214124c09018b5e2a4a1c"
+    },
+    "runtime/runtime_apps.py": {
+      "sha256": "30156ecff79d5e76fb33474ce07d75a2922103f8cc7db7e6b2cd39ff1db682c3",
+      "size": 6683,
+      "source_git_blob": "020a2a6aecd38a9832bcf859337c821ec892be63"
+    },
+    "runtime/runtime_check.py": {
+      "sha256": "0ac9dd43ca2306f22e44bacdb5f46a54580de42a73b92ca142b814751b24da6b",
+      "size": 11817,
+      "source_git_blob": "0b9fdc02b0f92a3b1622bd826f2824ea10001cc2"
+    },
+    "runtime/runtime_client.py": {
+      "sha256": "6aed1117ddb7c0e6f6740789cd482f24854d34c2f62abbc2e07143aefe57e682",
+      "size": 8073,
+      "source_git_blob": "b50c649482c10932344eedcb185424b03a719b0d"
+    },
+    "runtime/runtime_control.py": {
+      "sha256": "30ccf053f335a5f84cdd961ec50289ed8a05086ab952188c587007e3716b5be8",
+      "size": 7424,
+      "source_git_blob": "757dbbd4290bb262c9c864391255645b85313465"
+    },
+    "runtime/runtime_core.py": {
+      "sha256": "a6ea9ba5bf1c0a8e9fee962fe7b1beab115c2540e038179acf9c4a0bc4a7acaa",
+      "size": 7875,
+      "source_git_blob": "21881da7ead4760da15c3c50e0e6d00f18ba2a10"
+    },
+    "runtime/runtime_decoder.py": {
+      "sha256": "82b024a00d846c42d6dee8dba2e5b1daf57976d3875318182fce296e6c9703f6",
+      "size": 1225,
+      "source_git_blob": "dde73264599bd0753046f5cd41c65e075ffb2621"
+    },
+    "runtime/runtime_demo.html": {
+      "sha256": "ac7fd0aee83fe1a95b1a7e84a3d99cfbb4cd5981383231aeb6983c6956f03965",
+      "size": 6209,
+      "source_git_blob": "ece57d005548ccb1f630af6c2a0fd0556cd26be5"
+    },
+    "runtime/runtime_direct.py": {
+      "sha256": "115a2f32ca5c530d5a106665de3bcccab42c407b2164311e95b41fd394658545",
+      "size": 3919,
+      "source_git_blob": "bfcda4d6e7b51248b6d24ebf88230717db91e375"
+    },
+    "runtime/runtime_gui.py": {
+      "sha256": "f6ff0ef0f2f0be45fd9705d6b8c7a9de6d669cafce46c9a2019315bde13473ca",
+      "size": 5178,
+      "source_git_blob": "aa989729a20f58fe71b613723e55cc9356a362b8"
+    },
+    "runtime/runtime_home.py": {
+      "sha256": "48ea4c65b4e00658f3bbd4063f377dd6fafa833c56fcf62676fc324230583e76",
+      "size": 10008,
+      "source_git_blob": "f6c3bfe3badf4813d85e8a9294f9b7b004310d20"
+    },
+    "runtime/runtime_links.py": {
+      "sha256": "48789ad80f8a24e28720f5395e90a12f82289dd3f1cbc0a640fa6d416c2f47b7",
+      "size": 4978,
+      "source_git_blob": "7ad8991d965870d4784d13fca100c4d3cead3df0"
+    },
+    "runtime/runtime_live.html": {
+      "sha256": "36012655299b1c6f488bbe487271d2689bf819dc206831127edceca923249c7e",
+      "size": 3850,
+      "source_git_blob": "5aa12f2676c5dd31196c76f3874145049e892d42"
+    },
+    "runtime/runtime_mcp.py": {
+      "sha256": "3a5e93688a56f8f4ca9b9d84929e09eb8e419341ba7fb3a697d8a4de8f41c805",
+      "size": 3141,
+      "source_git_blob": "06bb23a26a2d259c3ce1167be15a246f54aa7096"
+    },
+    "runtime/runtime_panel.py": {
+      "sha256": "79da6dbfff885dedf47f0899bd44ed6fab92226b8d73349c45bb2927d6014dcf",
+      "size": 2210,
+      "source_git_blob": "4e1e683e36bc2bd73ab835a677f32bb4b7f69a05"
+    },
+    "runtime/runtime_play.html": {
+      "sha256": "acdea7711106b05bae221ff3afd960571a06ac8120a87491deeed2ccfb3b42ed",
+      "size": 4647,
+      "source_git_blob": "5b38e11ef3befd71779dcc682e803dd1bb2d4b74"
+    },
+    "runtime/runtime_play.py": {
+      "sha256": "22bf74e0f1df0cd7b194d54b27c172045a250a31a0408995314f8245872b92d3",
+      "size": 12856,
+      "source_git_blob": "e4c6c116a92a35dfaad617d2b3085efb5909df14"
+    },
+    "runtime/runtime_policy.py": {
+      "sha256": "44389220ff3b4d7f3e64b622179cbea729b6af05b90bcac5ee6ff3481f809153",
+      "size": 5879,
+      "source_git_blob": "b90dd337ca4fa032bd6df60208c044549f50f8a3"
+    },
+    "runtime/runtime_signal.py": {
+      "sha256": "0f2bff062006f6827f56f018c7d5e04dc5d0832ffc895ec56a09686e87adb427",
+      "size": 7805,
+      "source_git_blob": "986492b869825a4dca06eda5bf3538ef6a57ca2a"
+    },
+    "runtime/runtime_sources.py": {
+      "sha256": "eacf87c6277ce0504798bf0222e4ced8fa3c94ed14d4d3f409f49de6e53a908c",
+      "size": 5629,
+      "source_git_blob": "f3f9b58369fff775d34e8b97f3ee5683fae0f5bb"
+    },
+    "runtime/runtime_transport.py": {
+      "sha256": "32eff68a04b293dce0d8e984b210316ebc4b1a2530ccf468676c6f38f0fe3cf4",
+      "size": 7539,
+      "source_git_blob": "e9e1fcd900278061ee718121457f53133b349feb"
+    },
+    "runtime/runtime_view.html": {
+      "sha256": "29fb16ad1f4a063fd5c0d8d765dd0ad66d9c8dfe3e2f1c03337fcfecb33dc96e",
+      "size": 37829,
+      "source_git_blob": "cc6aaa2760e5b2137627a3a61ad80ba6e2991fd4"
+    },
+    "runtime/runtime_view.py": {
+      "sha256": "23aa40c61364dce82677b3c2e54336f77060440282acc8f607d03f7ddf4b2037",
+      "size": 12363,
+      "source_git_blob": "4c263838c598c6c8e71a238fddc64c90a1148e8a"
+    },
+    "runtime/signal_io.py": {
+      "sha256": "545425060fc64b3bafe7ca4f356b86b65bc1ff864cddf2f1d0e48f6fed16d2c5",
+      "size": 6816,
+      "source_git_blob": "43f34da5670635146618f65903bd0cf029880d4b"
+    },
+    "runtime/starter.py": {
+      "sha256": "53d65e79be3d5ed6d0876ed9f3bd8ccc397f7873002a691c2d4fd288b2402677",
+      "size": 3548,
+      "source_git_blob": "5691f2df90c5edcf2de227394f524ca58b2f733b"
+    },
+    "runtime/station.py": {
+      "sha256": "30714795300a93bec54956170aba07aee6dc705960ab3be26e31b9a56460a1e1",
+      "size": 8134,
+      "source_git_blob": "fc375d08a560f00092cdb5cd2f3f163a157511df"
+    },
+    "runtime/vendor/corebluetooth-address-LICENSE.txt": {
+      "sha256": "5bff30e7a5176a8cf01adc091ca69a3812dc4ba3ceb74bd1425e02e7769f1de1",
+      "size": 1058,
+      "source_git_blob": "18d79578364833ab9521c819794250eca3c29a97"
+    },
+    "runtime/vendor/websockets-LICENSE.txt": {
+      "sha256": "3d6a0c050d8bec52fabad502e45fb25bd02bcadbd70dea34d447b6a0ff4e6da8",
+      "size": 1514,
+      "source_git_blob": "5d61ece22a75a759aed8e52af280eca28d35d6bf"
+    },
+    "sdk/runtime-lock.json": {
+      "sha256": "a29df39ec39148fe1d6520aad84c54a430a4cf3f3a4121e8183f3d00b4a30664",
+      "size": 622,
+      "source_git_blob": "7afea4753f9fb49122e2bd4375a339be9c86f567"
+    },
+    "sdk/runtime_loader.py": {
+      "sha256": "71dc18af7467eec528dbb55118b3f731d2981ff47147bbf8029df8efdf89b1c4",
+      "size": 4088,
+      "source_git_blob": "e546463e5499eb02c7547e35bd2fb8ca12cfb4db"
+    }
+  },
+  "source_tree": "095cc8812272c01fc5f66e7ba55a10bdc7067353",
+  "status": {
+    "A0": "PASS",
+    "A1": "BLOCKED",
+    "Q09": "NOT_RUN"
+  }
+}

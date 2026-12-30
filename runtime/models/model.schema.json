@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Omni Runtime bundled control decoder profile",
+  "description": "A declaration for the existing local algorithm. No executable paths or model weights.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "company", "id", "version", "kind", "input", "window_ms", "baseline_windows", "output"],
+  "properties": {
+    "schema": {"const": "omni.model/1"},
+    "company": {"const": "全域智能"},
+    "id": {"const": "relative-alpha-v1"},
+    "version": {"const": "1.0"},
+    "kind": {"const": "decoder"},
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "mode", "regions", "min_hz", "reference"],
+      "properties": {
+        "schema": {"const": "omni.input.v1"},
+        "mode": {"const": "sites"},
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["region", "sites"],
+            "properties": {
+              "region": {"type": "string", "minLength": 1, "maxLength": 64},
+              "sites": {
+                "description": "Ordered electrode names validated against eeg_input.SITES at load time.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true,
+                "items": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]{0,7}$"}
+              }
+            }
+          }
+        },
+        "min_hz": {"type": "integer", "minimum": 100, "maximum": 2000},
+        "reference": {"type": "null"}
+      }
+    },
+    "window_ms": {"const": 1000},
+    "baseline_windows": {"const": 20},
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "metric", "metric_version", "value_range", "ttl_ms", "confidence"],
+      "properties": {
+        "schema": {"const": "omni.control.v1"},
+        "metric": {"const": "relative-alpha-v1"},
+        "metric_version": {"const": "1.0"},
+        "value_range": {"const": [0, 1]},
+        "ttl_ms": {"const": 450},
+        "confidence": {"type": "null"}
+      }
+    }
+  }
+}

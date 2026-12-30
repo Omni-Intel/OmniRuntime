@@ -1,0 +1,18 @@
+{
+  "schema": "omni.device-profile/1",
+  "company": "全域智能",
+  "version": 1,
+  "id": "omni.sdk.8.handshake-v1",
+  "brand": "OmniBCI",
+  "model": "OmniBCI-8CH",
+  "category": "ble",
+  "protocol": "omnibci.eeg8/1",
+  "kind": "amplifier",
+  "capability": "channel-quality-only",
+  "hz_allowed": [250, 500, 1000],
+  "channels": 8,
+  "channel_names": ["CH1", "CH2", "CH3", "CH4", "CH5", "CH6", "CH7", "CH8"],
+  "sites": {},
+  "mapping": "八通道放大器未接电极，CH1 至 CH8 仅提供通道质量，默认不绑定电极点位。不得用通道号、阻抗或模拟设备推测佩戴位置。",
+  "fixed_layout": null
+}

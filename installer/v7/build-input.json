@@ -1,0 +1,27 @@
+{
+  "baseline": "f120aff39b6b9e6334c52b54365006840258865dbdcbaaca73dc701041df083b",
+  "buildScript": "ab409d0aac32e511af092d0a1f49a731c8b176dcdbfae187269a6d0dd8336f78",
+  "generatedTools": {
+    "api-guide.md": "af2e2c37a893876125a7df33ecc620e3780bfcd0f7f4a46703714c10285a6878",
+    "builder.py": "0451f51b03367cfc46c24c573f27b813775c87fedf4561c64eacc06ab160776c",
+    "makehost.py": "c5ca83ddec38d05b36e0f4ae9815d2627adcc859254808c06d61c1796da9f444",
+    "sdk_build.py": "1334a7751e3aa478ca0b1786044a2bdb529ce8db6db5640ce67e6ef72252e64a"
+  },
+  "localProbe": false,
+  "overlay": {
+    "client/runtime_link.py": "2b1ace17c1c66b17a30d08b6a8efa6e1d9d01e3a8894c8491e1fcf94413d510d",
+    "core/acquisition.py": "e259b5978fe82eadf31ed6f3a83af37102e69d924dc2c84d9adfeda854899817",
+    "core/device_adapter.py": "96d3ff7640615cc9c5265672bb7dd75f0dbfea699f303d0db83644c6da150208",
+    "core/devices.py": "c20a456558a0ba4590cf090506743b45c2c1d0282eb408c58dc3b91e152d14c7",
+    "core/station.py": "30714795300a93bec54956170aba07aee6dc705960ab3be26e31b9a56460a1e1"
+  },
+  "payloadBase": "cae3c2c2cc62fbb172b8a22b336dad93303aeeaf75b225ee3808e1049c079ce7",
+  "upstreamTools": {
+    "api-guide.md": "938616c4b18965e05d0d0a9f20e977efc33fe96a3aad2d83f0fba1a51119f6bf",
+    "builder.py": "b1e4cf0d1dfb47ee960c111fedfe1cc307af52354bc9906ec13a16ac8c2913ab",
+    "makehost.py": "c5ca83ddec38d05b36e0f4ae9815d2627adcc859254808c06d61c1796da9f444",
+    "sdk_build.py": "ece6285e63f34ac52742b8656ede81d8c5c658dc7d91df0c86029dfbdf734a25"
+  },
+  "upstreamTree": "9ee72c18a376c9850a9c4ade7ea553f949ced26b05171ff8e2f292dee8d3ef50",
+  "version": "2026.12.29.7"
+}

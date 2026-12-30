@@ -1,0 +1,19 @@
+{
+  "schema": "omni.device-profile/1",
+  "company": "虚拟公司",
+  "version": 1,
+  "id": "musmet.relaxed.eeg.v1",
+  "brand": "g.tec",
+  "model": "Unicorn Hybrid Black",
+  "category": "public-replay",
+  "hz": 250,
+  "channels": 8,
+  "sites": {},
+  "mapping": "EEG 1 through EEG 8, sites not verified",
+  "doi": "10.5281/zenodo.18642655",
+  "credit": "Rupert Ortner and Guger Technologies (Austria), MUSMET - Multimodal dataset in VR, v1",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Relaxed BDF EEG only, seconds 10 to 70, converted to microvolts via Omni EEG Recording, no media, no inference of user state",
+  "source_sha256": "73d85e4cb68f6554a31dea6f87acd60f65860575eeaa960dd2a6ff67e9acddeb",
+  "clip_sha256": "622bfb51440cb7d836718860772b2d8129d7ba7beba88ef61365c9a395c18270"
+}

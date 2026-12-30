@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omni:device-profile:1",
+  "title": "Omni 设备描述 v1",
+  "description": "每个型号一个 UTF-8 JSON 文件，存放在 devices/<company>/ 内并纳入发行清单。全局 id 与型号必须唯一。仅已接入的八导协议可登记实物设备。模拟和公开回放单独归入虚拟公司。固定接线还须精确匹配扫描名称及 SDK 型号、硬件、固件和采样率，核实佩戴后才能使用点位。",
+  "type": "object",
+  "required": ["schema", "version", "company", "id", "brand", "model", "category", "channels", "mapping", "sites"],
+  "properties": {
+    "schema": {"const": "omni.device-profile/1"},
+    "version": {"const": 1},
+    "company": {"$ref": "#/$defs/name"},
+    "id": {"type": "string", "maxLength": 64, "pattern": "^[a-z][a-z0-9-]*(?:[.][a-z0-9-]+)+$"},
+    "brand": {"$ref": "#/$defs/name"},
+    "model": {"$ref": "#/$defs/name"},
+    "category": {"enum": ["ble", "synthetic", "public-replay"]},
+    "channels": {"const": 8},
+    "mapping": {"$ref": "#/$defs/note"},
+    "sites": {"type": "object"}
+  },
+  "oneOf": [
+    {
+      "required": ["protocol", "kind", "capability", "channel_names", "hz_allowed", "fixed_layout"],
+      "properties": {
+        "company": {"not": {"const": "虚拟公司"}},
+        "category": {"const": "ble"},
+        "protocol": {"const": "omnibci.eeg8/1"},
+        "channel_names": {"const": ["CH1", "CH2", "CH3", "CH4", "CH5", "CH6", "CH7", "CH8"]},
+        "hz_allowed": {"type": "array", "items": {"enum": [250, 500, 1000]}, "minItems": 1, "uniqueItems": true}
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {"const": "amplifier"},
+            "capability": {"const": "channel-quality-only"},
+            "sites": {"const": {}},
+            "fixed_layout": {"type": "null"}
+          }
+        },
+        {
+          "properties": {
+            "kind": {"const": "fixed"},
+            "capability": {"const": "fixed-layout"},
+            "sites": {
+              "description": "通道名到 10-10 点位的一一映射。加载器核验点位不重复。",
+              "required": ["CH1", "CH2", "CH3", "CH4", "CH5", "CH6", "CH7", "CH8"],
+              "maxProperties": 8,
+              "additionalProperties": {"$ref": "#/$defs/site"}
+            },
+            "fixed_layout": {
+              "type": "object",
+              "required": ["hardware", "firmware", "layout_id", "revision", "reference", "source"],
+              "properties": {
+                "hardware": {"$ref": "#/$defs/revision"},
+                "firmware": {"$ref": "#/$defs/revision"},
+                "layout_id": {"$ref": "#/$defs/name"},
+                "revision": {"$ref": "#/$defs/name"},
+                "reference": {"$ref": "#/$defs/name"},
+                "source": {"description": "厂商已核实的接线图、文档版本及依据。", "$ref": "#/$defs/note"}
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "required": ["hz", "source", "reference"],
+      "properties": {
+        "company": {"const": "虚拟公司"},
+        "category": {"const": "synthetic"},
+        "hz": {"const": 250},
+        "reference": {"type": "null"},
+        "source": {"$ref": "#/$defs/note"},
+        "sites": {"const": {"CH1":"Fp1","CH2":"Fp2","CH3":"C3","CH4":"C4","CH5":"P3","CH6":"P4","CH7":"O1","CH8":"O2"}}
+      }
+    },
+    {
+      "required": ["hz", "doi", "license", "credit", "modifications", "source_sha256", "clip_sha256"],
+      "properties": {
+        "company": {"const": "虚拟公司"},
+        "category": {"const": "public-replay"},
+        "hz": {"const": 250},
+        "sites": {"const": {}},
+        "doi": {"const": "10.5281/zenodo.18642655"},
+        "license": {"const": "https://creativecommons.org/licenses/by/4.0/"},
+        "credit": {"$ref": "#/$defs/note"},
+        "modifications": {"$ref": "#/$defs/note"},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "clip_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  ],
+  "allOf": [
+    {
+      "if": {"properties": {"id": {"const": "omni.sdk.8.handshake-v1"}}},
+      "then": {"properties": {
+        "company": {"const":"全域智能"}, "brand": {"const":"OmniBCI"}, "model": {"const":"OmniBCI-8CH"},
+        "category": {"const":"ble"}, "kind": {"const":"amplifier"}, "hz_allowed": {"const":[250,500,1000]}
+      }}
+    },
+    {
+      "if": {"properties": {"id": {"const": "omni.simulated.8.game-v1"}}},
+      "then": {"properties": {"brand": {"const":"Omni"}, "model": {"const":"Virtual 8"}, "category": {"const":"synthetic"}}}
+    },
+    {
+      "if": {"properties": {"id": {"const": "musmet.relaxed.eeg.v1"}}},
+      "then": {"properties": {"brand": {"const":"g.tec"}, "model": {"const":"Unicorn Hybrid Black"}, "category": {"const":"public-replay"}}}
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "name": {"type":"string", "minLength":1, "maxLength":64, "pattern":"^\\S(?:.*\\S)?$"},
+    "note": {"type":"string", "pattern":"\\S"},
+    "sha256": {"type":"string", "pattern":"^[0-9a-f]{64}$"},
+    "revision": {"$ref":"#/$defs/name", "not":{"enum":["*", "unknown", "n/a"]}},
+    "site": {"enum":["Fp1","Fpz","Fp2","AF7","AF3","AFz","AF4","AF8","F7","F5","F3","F1","Fz","F2","F4","F6","F8","FT7","FC5","FC3","FC1","FCz","FC2","FC4","FC6","FT8","T7","C5","C3","C1","Cz","C2","C4","C6","T8","TP7","CP5","CP3","CP1","CPz","CP2","CP4","CP6","TP8","P7","P5","P3","P1","Pz","P2","P4","P6","P8","PO7","PO3","POz","PO4","PO8","O1","Oz","O2","Iz","A1","A2","M1","M2"]}
+  }
+}

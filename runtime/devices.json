@@ -1,0 +1,57 @@
+{
+  "schema": "omni.device-registry/1",
+  "revision": "2026-12-28.8",
+  "profiles": [
+    {
+      "id": "omni.simulated.8.game-v1",
+      "brand": "Omni",
+      "model": "Virtual 8",
+      "category": "synthetic",
+      "hz": 250,
+      "channels": 8,
+      "sites": {
+        "CH1": "Fp1",
+        "CH2": "Fp2",
+        "CH3": "C3",
+        "CH4": "C4",
+        "CH5": "P3",
+        "CH6": "P4",
+        "CH7": "O1",
+        "CH8": "O2"
+      },
+      "reference": null,
+      "mapping": "only for game profile, synthetic",
+      "source": "runtime_view.Sources / runtime_sources.window"
+    },
+    {
+      "id": "omni.sdk.8.handshake-v1",
+      "brand": "OmniBCI",
+      "model": "OmniBCI-8CH",
+      "category": "ble",
+      "hz_allowed": [
+        250,
+        500,
+        1000
+      ],
+      "channels": 8,
+      "sites": {},
+      "mapping": "omni.layout.v1 per layout_id and revision, nonce, fixed or identified wiring, actual enabled channels and local user confirmation required"
+    },
+    {
+      "id": "musmet.relaxed.eeg.v1",
+      "brand": "g.tec",
+      "model": "Unicorn Hybrid Black",
+      "category": "public-replay",
+      "hz": 250,
+      "channels": 8,
+      "sites": {},
+      "mapping": "EEG 1 through EEG 8, sites not verified",
+      "doi": "10.5281/zenodo.18642655",
+      "credit": "Rupert Ortner and Guger Technologies (Austria), MUSMET - Multimodal dataset in VR, v1",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Relaxed BDF EEG only, seconds 10 to 70, converted to microvolts via Omni EEG Recording, no media, no inference of user state",
+      "source_sha256": "73d85e4cb68f6554a31dea6f87acd60f65860575eeaa960dd2a6ff67e9acddeb",
+      "clip_sha256": "622bfb51440cb7d836718860772b2d8129d7ba7beba88ef61365c9a395c18270"
+    }
+  ]
+}
