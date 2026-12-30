@@ -1,0 +1,25 @@
+{
+  "assets": {
+    "OmniRuntime-2026.12.30.6-mac-arm64.zip": {
+      "size": 39340256,
+      "sha256": "a39996fa5c19b7fcfd7e23f041b3706f5de655e161147d1cafeb75c80dfa3430"
+    },
+    "omni-runtime-api1-mac-arm64.json": {
+      "size": 339,
+      "sha256": "4485089738da6f4e9ad2b8fabf1c7ea131af146c1709f0b22d0881b2cb398a8f"
+    }
+  },
+  "source_commit": "30f55cd7a6645856ad1ec075cfaaf64ce9e4421f",
+  "tag": "v2026.12.30.6",
+  "distribution_only": true,
+  "mac_arm64": {
+    "api": "1.0",
+    "manifest": "5fd9367a3c6d8c72c305c589f0bc850f88b7585437c57cdf049f1dac3e497602",
+    "platform": "mac-arm64",
+    "relay": "1d56cd94850cd55122f06a28dc400770e46a8da1b69217af409d296f15cc0a81",
+    "schema": "omni.runtime.latest/2",
+    "sha256": "a39996fa5c19b7fcfd7e23f041b3706f5de655e161147d1cafeb75c80dfa3430",
+    "size": 39340256,
+    "version": "2026.12.30.6"
+  }
+}
