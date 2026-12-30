@@ -1,0 +1,19 @@
+{
+  "schema": "omni.device-profile/1",
+  "company": "虚拟公司",
+  "version": 1,
+  "id": "omni.simulated.glasses.v1",
+  "brand": "Omni",
+  "model": "眼镜",
+  "category": "synthetic",
+  "hz": 250,
+  "channels": 2,
+  "sites": {
+    "CH1": "FT9",
+    "CH2": "FT10"
+  },
+  "reference": "device",
+  "mapping": "虚拟布局，非实物接线。",
+  "source": "runtime_sources",
+  "device_id": "sim-glasses"
+}

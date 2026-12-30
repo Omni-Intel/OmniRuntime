@@ -19,11 +19,11 @@ private final class RadioState: NSObject, CBCentralManagerDelegate {
     }
 }
 
+/// Compile with the verified installation provider (DeviceComponent and RuntimeBinding).
 /// Bind one instance to the host's device page. Keep selection empty after every
 /// scan, even for one result. Only a separate user action may call connect.
 public actor OmniDevices {
     private static let publicKey = "__PUBLIC_KEY__"
-    private static let engineVersion = "2026.12.29.7"
     private typealias Object = [String: Any]
 
     public struct Device: Sendable, Identifiable, Hashable {
@@ -85,23 +85,38 @@ public actor OmniDevices {
         guard relay == nil else { throw Failure("已有设备连接，请先停止。") }
         let home = FileManager.default.homeDirectoryForCurrentUser
         let base = home.appendingPathComponent("Library/Application Support/OmniRuntime")
-        let root = base.appendingPathComponent(Self.engineVersion)
-        let kit = base.appendingPathComponent("clients").appendingPathComponent(Self.engineVersion)
-            .appendingPathComponent("OmniRuntime-API-1.0")
-        let link = kit.appendingPathComponent("runtime_link.pyc")
-        let sig = kit.appendingPathComponent("runtime_link.sig")
-        guard [link, sig, root].allSatisfy({ $0.path == $0.resolvingSymlinksInPath().path }),
-              let raw = Data(base64Encoded: Self.publicKey),
-              let key = try? Curve25519.Signing.PublicKey(rawRepresentation: raw) else { throw Failure.invalid }
-        guard let code = try? Data(contentsOf: link), let signature = try? Data(contentsOf: sig) else {
-            throw Failure("未找到完整的 OmniRuntime 组件，请检查安装版本。蓝牙搜索尚未开始。")
+        let support = base.deletingLastPathComponent()
+        let component = DeviceComponent(root: base,
+            legacy: support.appendingPathComponent("WaveTrial19768/OmniRuntime"))
+        guard base.resolvingSymlinksInPath().path == base.path,
+              let root = try component.existing(), let host = component.engine else {
+            throw Failure("本机 Runtime 不完整，蓝牙搜索尚未开始。")
         }
-        guard key.isValidSignature(signature, for: code) else {
-            throw Failure("未能验证连接器签名。请检查 OmniRuntime 的安装版本。")
+        let digest = component.selected.digest
+        let link: URL
+        if let record = try RuntimeBinding.discover(base) {
+            guard record["relay"] as? String == digest,
+                  record["manifest"] as? String == component.selected.manifest else { throw Failure.invalid }
+            link = base.appendingPathComponent("clients/"+digest+"/runtime_link.pyc")
+        } else {
+            // Only an independently verified bootstrap may use the bundled link.
+            guard let resources=Bundle.main.resourceURL,
+                  digest == CompatibleEngine.published.digest,
+                  component.selected.manifest == CompatibleEngine.published.manifest else { throw Failure.invalid }
+            link = resources.appendingPathComponent("OmniRuntime-API-1.0/runtime_link.pyc")
+            let sig = resources.appendingPathComponent("runtime_link.sig")
+            guard [link, sig].allSatisfy({ $0.path == $0.resolvingSymlinksInPath().path }),
+                  let raw = Data(base64Encoded: Self.publicKey),
+                  let key = try? Curve25519.Signing.PublicKey(rawRepresentation: raw),
+                  let code = try? Data(contentsOf: link), let signature = try? Data(contentsOf: sig),
+                  key.isValidSignature(signature, for: code) else { throw Failure.invalid }
         }
-        let digest = SHA256.hash(data: code).map { String(format: "%02x", $0) }.joined()
+        guard link.path == link.resolvingSymlinksInPath().path,
+              let code = try? Data(contentsOf: link), component.checksum(code) == digest else {
+            throw Failure.invalid
+        }
         let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12")
+        process.executableURL = host
         process.currentDirectoryURL = root
         process.arguments = ["-ISB", "-X", "pycache_prefix=/dev/null", link.path, root.path, "device"]
         process.environment = ["HOME": home.path, "PATH": "/usr/bin:/bin"]
@@ -115,11 +130,30 @@ public actor OmniDevices {
         serial = 0
         let info = try call("runtime.negotiate")
         guard info["api_version"] as? String == "1.0",
-              info["version"] as? String == Self.engineVersion,
               info["protocol"] as? String == "omni.device-hub/2",
               info["link_sha256"] as? String == digest,
               info["client_pid"] as? Int32 == process.processIdentifier,
               info["devices"] as? Int == 0 else { throw Failure.invalid }
+        let capabilities = try call("runtime.capabilities")
+        guard Self.canReadQuality(capabilities) else {
+            throw Failure("本机 Runtime 缺少搜索、连接或通道质量接口，请检查组件。")
+        }
+    }
+
+    static func canReadQuality(_ caps: [String: Any]) -> Bool {
+        func boolean(_ name: String, _ expected: Bool) -> Bool {
+            guard let value = caps[name] as? NSNumber,
+                  CFGetTypeID(value) == CFBooleanGetTypeID() else {return false}
+            return value.boolValue == expected
+        }
+        let need:Set<String> = ["devices.scan.start", "devices.scan.results",
+            "devices.scan.cancel", "devices.connect", "devices.status",
+            "devices.quality", "devices.release"]
+        guard caps["api_version"] as? String == "1.0",
+              let methods = caps["methods"] as? [String],
+              need.isSubset(of: Set(methods)),
+              boolean("raw_eeg",false),boolean("requires_physical_consent",true) else { return false }
+        return true
     }
 
     private func call(_ method: String, _ key: String = "", parameters: Object? = nil) throws -> Object {
@@ -330,7 +364,7 @@ public actor OmniDevices {
         public let microvolts: [String:[Double]]
     }
 
-    private var lease: (id: String, sites: Set<String>, minHz: Int)?
+    private var lease: (id: String, sites: Set<String>, minHz: Int, windowMs: Int)?
     private var previous: (epoch: String, cursor: Int, hz: Int)?
 
     /// The host displays these sites before asking the wearer to confirm them.
@@ -351,15 +385,17 @@ public actor OmniDevices {
     }
 
     /// Invoke only after presenting the local scope of this specific validated app.
-    public func subscribeChannels(sites: [String], minHz: Int, seconds: Int, consent: Bool) throws {
+    public func subscribeChannels(sites: [String], minHz: Int, seconds: Int, consent: Bool, windowMs: Int = 1000) throws {
         try stopChannels()
         guard !device.isEmpty else { throw Failure.disconnected }
         guard consent else { throw Failure("未允许使用通道数据。", "NOT_AUTHORIZED") }
         try Self.requireForeground()
-        let spec: Object = ["sites":sites,"minHz":minHz,"reference":"device","unit":"uV","quality":"valid"]
+        guard (20...1000).contains(windowMs) else { throw Failure("当前窗口不兼容。", "INCOMPATIBLE") }
+        var spec: Object = ["sites":sites,"minHz":minHz,"reference":"device","unit":"uV","quality":"valid"]
+        if windowMs != 1000 { spec["window_ms"] = windowMs }
         let reply = try call("channels.subscribe", parameters:["input":spec,"consent":true,"ttl_seconds":seconds])
         guard let id = reply["subscription"] as? String, id.count == 32 else { close(); throw Failure.invalid }
-        lease = (id, Set(sites), minHz)
+        lease = (id, Set(sites), minHz, windowMs)
     }
 
     /// This adapter accepts only real SDK windows. Do not forward samples to a web view.
@@ -374,11 +410,12 @@ public actor OmniDevices {
                   let cursor = frame["cursor"] as? Int, cursor >= 0,
                   let timestamp = frame["timestamp"] as? Double, timestamp.isFinite,
                   let hz = frame["hz"] as? Int, hz >= lease.minHz, hz <= 1000,
+                  hz * lease.windowMs % 1000 == 0,
                   let samples = frame["samples"] as? [String:[Double]], Set(samples.keys) == lease.sites,
-                  samples.values.allSatisfy({ $0.count == hz && $0.allSatisfy(\.isFinite) })
+                  samples.values.allSatisfy({ $0.count == hz * lease.windowMs / 1000 && $0.allSatisfy(\.isFinite) })
             else { throw Failure.invalid }
             if let old = previous {
-                guard old.epoch == epoch, old.hz == hz, old.cursor < cursor else { throw Failure.disconnected }
+                guard old.epoch == epoch, old.hz == hz, old.cursor + hz * lease.windowMs / 1000 == cursor else { throw Failure.disconnected }
             }
             try Task.checkCancellation()
             previous = (epoch,cursor,hz)

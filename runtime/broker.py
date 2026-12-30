@@ -5,9 +5,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from device_adapter import PhysicalAccess
 from station import Station,KEY
 from devices import Discovery,REG,clip
+from runtime_sources import SYNTHETIC
 from runtime_transport import exclusive
 PROTOCOL='omni.device-hub/2'
-VERSION='2026.12.29.7'
+VERSION='2026.12.30.1'
 SCOPES=frozenset(('manage','quality','control','metrics'))
 class Client:
     def __init__(self,hub,name,scopes):
@@ -55,7 +56,7 @@ class Hub:
             self.devices.pop(d).close()
     def history(self):
         rows=[]
-        for d in ('virtual','virtual2','musmet'):
+        for d in (*SYNTHETIC,'musmet'):
             try:
                 record=json.loads((self.root/d/'devices.json').read_bytes())[0]
                 rows.append(dict(device_id=d,label=record['label'],sites=record['sites'],hz=record['hz'],connected=False))
@@ -63,7 +64,7 @@ class Hub:
         return rows
     def info(self,p):
         if p.device in self.devices:result=self.devices[p.device].status()
-        else:result=dict(connected=False,ready=False,label='',sites=[],hz=0,reason='未连接设备',channels=[],overall='未连接')
+        else:result=dict(connected=False,ready=False,mapping_confirmed=False,label='',sites=[],hz=0,reason='未连接设备',channels=[],overall='未连接')
         result.update(device_id=p.device,history=self.history(),replay_available=self.available)
         return result
     def select(self,p,d):
@@ -73,7 +74,7 @@ class Hub:
             if not self.can_manage(p) or not self.access.consented or not self.access.trusted() or not self.access.foreground():raise PermissionError()
             if self.scan_owner is not p:raise PermissionError()
             item=self.scan.take(p.ticket,d)
-        elif d not in ('virtual','virtual2','musmet') or d=='musmet' and not self.available:raise PermissionError()
+        elif d not in SYNTHETIC and not (d=='musmet' and self.available):raise PermissionError()
         with self.lock:
             p.grant=None
             self.drop_reader(p)
@@ -154,11 +155,11 @@ class Hub:
                 if not self.can_manage(p):data.pop('mapping_token',None)
                 return data
             if 'manage' not in p.scopes:raise PermissionError()
-            if op=='list':return ['virtual','virtual2']+(['musmet'] if self.available else [])
+            if op=='list':return list(SYNTHETIC)+(['musmet'] if self.available else [])
             if op=='history':return self.history()
             if op=='forget':
                 for station in self.devices.values():station.command('forget')
-                for d in ('virtual','virtual2','musmet'):(self.root/d/'devices.json').unlink(missing_ok=True)
+                for d in (*SYNTHETIC,'musmet'):(self.root/d/'devices.json').unlink(missing_ok=True)
                 return True
             if op=='confirm.mapping':
                 if not self.can_manage(p) or not p.device.startswith('ble-') or not self.access.foreground():raise PermissionError()

@@ -35,12 +35,12 @@ with tempfile.TemporaryDirectory() as t:
  print('PASS',label,'all 42 runtime modules loaded as compatible code objects')
  link=base/('runtime_link313.pyc' if sub else 'runtime_link.pyc')
  assert link.read_bytes()[:4]==importlib.util.MAGIC_NUMBER
- lines=b'["health",""]\n["status",""]\n["event",""]\n["list",""]\n["health",""]\n'
+ lines=b'["health",""]\n["status",""]\n["event",""]\n["list",""]\n["capabilities",""]\n["health",""]\n'
  p=sp.run([*cmd,d/'broker.pyc',d/'state'],env=env,cwd=t,input=lines,capture_output=True,timeout=15)
  assert not p.returncode,(p.returncode,p.stderr[-450:])
- a,s,evt,l,b=[json.loads(i)['result'] for i in p.stdout.splitlines()]
+ a,s,evt,l,registry,b=[json.loads(i)['result'] for i in p.stdout.splitlines()]
  assert a==b and a['protocol']=='omni.device-hub/2' and a['devices']==0 and not s['ready'] and not s['connected'] and evt is None
- assert l==['virtual','virtual2','musmet']
+ assert l==['virtual','virtual2',*sorted(x['device_id'] for x in registry['profiles'] if x['category']=='synthetic' and x['device_id'].startswith('sim-')),'musmet']
  print('PASS',label,'real service pid',a['pid'],'no device or grant; list',l)
  # Compile all creator scripts on the selected Python to catch minor-specific grammar errors.
  for p in base.glob('*.py'):compile(p.read_bytes(),p.name,'exec')

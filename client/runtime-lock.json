@@ -1,8 +1,7 @@
 {
   "api": "1.0",
   "links": {
-    "312": "bd0f9f220d2016f691bc287dca6abbf907ce47775ba81cc09562050816425f99",
-    "313": "158377553350832f218d52ca03c245bdf0d4caf0d3af71e45c859aa565ea13cb"
+    "312": "567dc0e404777eab301470d97d0f958176cddaa011027d8aa68af1fa94bf4c93"
   },
   "platforms": {
     "Mac": {
@@ -10,28 +9,12 @@
         "312"
       ],
       "arch": "arm64",
-      "manifest": "a54e8ed47f2afd8884049a3ebb5b0a9c495682c29b39ca0a0d49bccc46270544",
-      "name": "OmniRuntime-2026.12.29.7.zip",
-      "sha256": "c50996f7a3c29d342ecd14bc6201e0e7d7963658043341ec6a6b70d6483f8e47",
-      "size": 1614360,
-      "tag": "v2026.12.29.7",
-      "url": "https://github.com/Omni-Intel/OmniRuntime/releases/download/v2026.12.29.7/OmniRuntime-2026.12.29.7.zip"
-    },
-    "Windows": {
-      "abi": [
-        "312",
-        "313"
-      ],
-      "arch": "x64",
-      "manifest": "157400c03bf2ebd0e47d7615057c0e4b64e5c6c3ccdf73ef64cd00388d6bda14",
-      "manifest313": "f13d1c6a83f5d5dff078883f70e5c441f086cdf0793d34ca74856b1f0e194172",
-      "name": "OmniRuntime-2026.12.29.7.zip",
-      "sha256": "c50996f7a3c29d342ecd14bc6201e0e7d7963658043341ec6a6b70d6483f8e47",
-      "size": 1614360,
-      "tag": "v2026.12.29.7",
-      "url": "https://github.com/Omni-Intel/OmniRuntime/releases/download/v2026.12.29.7/OmniRuntime-2026.12.29.7.zip"
+      "manifest": "ff45c07b0a20e8fc1100b93c6588f6aa1b78a19e29ebe3e2fc2cbf80a501f596",
+      "name": "OmniRuntime-2026.12.30.1.zip",
+      "sha256": "3a2ab0cda770ebc3c7a4098900ae976a94180f4e041781e9e052ffd96ed51bbc",
+      "size": 799813
     }
   },
   "protocol": "omni.device-hub/2",
-  "version": "2026.12.29.7"
+  "version": "2026.12.30.1"
 }

@@ -46,7 +46,13 @@ def eeg_options(args):
 
 class Scope:
     """Latest five seconds of samples in acquisition order, in microvolts."""
-    def __init__(self,recording=None,*,loop_playback=True):
+    def __init__(self,recording=None,*,loop_playback=True,synthetic_id=None):
+        if synthetic_id is not None and (recording or synthetic_id not in runtime_sources.SYNTHETIC):
+            raise ValueError('模拟设备与回放记录不能混用')
+        self.synthetic_id=synthetic_id
+        if synthetic_id is not None:
+            self.synthetic_names=runtime_sources.virtual_names(synthetic_id)
+            self.synthetic_hz=runtime_sources.SYNTHETIC[synthetic_id]['hz']
         self.loop_playback=bool(recording and loop_playback)
         self.recording=recording
         self.lock = threading.RLock()
@@ -56,7 +62,8 @@ class Scope:
 
     def clear(self):
         with self.lock:
-            self.montage = None
+            self.montage = (runtime_sources.virtual_layout(self.synthetic_id)
+                            if self.synthetic_id is not None else None)
             self.layout_version = None
             self.samples = deque()
             self.pipelines = {}
@@ -67,6 +74,7 @@ class Scope:
 
     def device_layout(self,profile):
         with self.lock:
+            if self.synthetic_id is not None:raise LayoutError('不能为模拟设备绑定真实点位')
             self.clear()
             self.montage=profile['montage'] if profile else None
             if profile:
@@ -77,11 +85,15 @@ class Scope:
 
     def push(self,hz,names,values):
         with self.lock:
+            if self.synthetic_id is not None and (hz!=self.synthetic_hz or names!=self.synthetic_names
+                                                   or len(values)!=len(self.synthetic_names)):
+                self.clear()
+                raise LayoutError('模拟设备输出与通道声明不符')
             if self.hz and (hz!=self.hz or names!=self.names or time.monotonic()-self.at>1.5):
                 previous,version=self.montage,self.layout_version
                 old_hz,old_names=self.hz,self.names
                 self.clear()
-                if previous and previous.get('evidence') in ('fixed','synthetic') and hz==old_hz and names==old_names:
+                if self.synthetic_id is None and previous and previous.get('evidence')=='fixed' and hz==old_hz and names==old_names:
                     self.montage=previous
                     self.layout_version=version
             if not self.hz:
@@ -142,6 +154,8 @@ class Scope:
     def simulate(self,rt):
         if self.recording:
             return self.recording.feed(self,rt)
+        if self.synthetic_id is not None and self.synthetic_id!=rt.preset:
+            raise LayoutError('模拟设备与采集配置不一致')
         while rt.valid():
             scene,epoch=rt.scene,self.epoch
             if scene=='disconnect':
@@ -418,7 +432,10 @@ class Sources:
             if recording and mode!='virtual':
                 raise ValueError('回放页不连接真机')
             board=None
-            port,label=None,'内置虚拟八导'
+            port,label=None,''
+            synthetic_id=None
+            if 'device_id' in data and (recording or mode!='virtual'):
+                raise ValueError('当前来源不能使用模拟设备配置')
             if mode=='real':
                 item=self.candidates.get(data.get('id'))
                 if not item or time.monotonic()-item[2]>120 or data.get('confirm') is not True:
@@ -428,20 +445,25 @@ class Sources:
                     board=item[3]
                     if port not in runtime_sources.serial_candidates(board):
                         raise ValueError('串口已移除，请重新扫描')
+            elif mode=='virtual' and not recording:
+                # Legacy callers have already chosen simulation. A specified ID
+                # must resolve exactly, even for two devices with the same size.
+                synthetic_id=data.get('device_id','virtual')
+                if not isinstance(synthetic_id,str) or synthetic_id not in runtime_sources.SYNTHETIC:
+                    raise ValueError('请选择已登记的模拟设备')
+                label='随机模拟 · '+runtime_sources.SYNTHETIC[synthetic_id]['model']
             elif mode!='virtual':
                 raise ValueError('需要选择来源')
             self.imp=None
             self._stop()
-            rt=Runtime(port=port,seconds=None,board=board)
+            rt=Runtime(port=port,seconds=None,board=board,preset=synthetic_id or 'omni-8ch')
             rt.started=time.monotonic()
-            rt.monitor=Scope(recording,loop_playback=data.get('loopPlayback',True) is True)
+            rt.monitor=Scope(recording,loop_playback=data.get('loopPlayback',True) is True,
+                             synthetic_id=synthetic_id)
             rt.monitor.expected_model=getattr(self,"ble_models",{}).get(port)
-            if mode=='virtual' and (not recording or recording.source=='virtual'):
-                names=recording.plan['names'] if recording else runtime_sources.virtual_names(rt.preset)
-                rt.monitor.montage=runtime_sources.virtual_layout(names)
             if mode=='virtual' and not recording and data.get('profile')=='game':
                 rt.monitor.game_demo=True
-                label='游戏模拟 · α / β 每两秒交替'
+                label+=' · α / β 每两秒交替'
             if recording:
                 label=recording.title
                 rt.stream.source=recording.source

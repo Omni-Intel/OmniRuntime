@@ -1,0 +1,33 @@
+{
+  "schema": "omni.device-profile/1",
+  "company": "虚拟公司",
+  "version": 1,
+  "id": "omni.simulated.eargrid.v1",
+  "brand": "Omni",
+  "model": "双侧耳周阵列",
+  "category": "synthetic",
+  "hz": 250,
+  "channels": 16,
+  "sites": {
+    "CH1": "L1",
+    "CH2": "L2",
+    "CH3": "L3",
+    "CH4": "L4",
+    "CH5": "L5",
+    "CH6": "L6",
+    "CH7": "L7",
+    "CH8": "L8",
+    "CH9": "R1",
+    "CH10": "R2",
+    "CH11": "R3",
+    "CH12": "R4",
+    "CH13": "R5",
+    "CH14": "R6",
+    "CH15": "R7",
+    "CH16": "R8"
+  },
+  "reference": "device",
+  "mapping": "虚拟布局，非实物接线。",
+  "source": "runtime_sources",
+  "device_id": "sim-eargrid"
+}

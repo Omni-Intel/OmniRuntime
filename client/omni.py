@@ -182,10 +182,18 @@ class Client:
         confirmed = connected and state.get('mapping_confirmed') is True
         sites = [s.upper() for s in state.get('sites', []) if isinstance(s, str)]
         selectable = confirmed and source in ('sdk','virtual') and len(set(sites)) == len(sites)
+        capabilities=self.call('runtime.capabilities').get('channels',{})
         return dict(source=source, connected=connected, hz=state.get('hz',0),
                     sites=sites if selectable else [], unit='uV', reference='device',
                     quality=state.get('overall'), mapping_confirmed=confirmed,
-                    requires_consent=True, max_sites=8, max_hz=1000)
+                    requires_consent=True, max_sites=capabilities.get('max_sites',0),
+                    max_hz=capabilities.get('max_hz',0),
+                    max_samples_per_frame=capabilities.get('max_samples_per_frame'),
+                    window_ms=capabilities.get('window_ms',1000),
+                    window_ms_configurable=capabilities.get('window_ms_configurable') is True,
+                    window_ms_min=capabilities.get('window_ms_min',1000),
+                    window_ms_max=capabilities.get('window_ms_max',1000),
+                    window_exact_samples=capabilities.get('window_exact_samples') is True)
 
     def subscribe_channels(self, spec, *, consent, seconds):
         """Native host only. Never call from an untrusted renderer or a reader."""
@@ -194,7 +202,7 @@ class Client:
         result = self.call('channels.subscribe', input=spec, consent=True, ttl_seconds=seconds)
         _check(type(result) is dict and set(result)=={'subscription'} and
                type(result['subscription']) is str and len(result['subscription'])==32)
-        return ChannelStream(self, result['subscription'], tuple(spec['sites']), spec['minHz'])
+        return ChannelStream(self, result['subscription'], tuple(spec['sites']), spec['minHz'], spec.get('window_ms',1000))
 
     def quality(self):
         return self.call('devices.quality')
@@ -307,15 +315,30 @@ def _verified_environment():
     ns={'__name__':'trusted_host','__file__':str(path)}
     exec(SourcelessFileLoader('trusted_host',str(path)).get_code('trusted_host'),ns)
     base,pin=ns['target']()
-    root=base/ns['VERSION']
+    relay=kit/'runtime_link.pyc'
+    digest=_KIT['runtime_link.pyc']
+    version=ns['VERSION']
+    if 'runtime_binding.pyc' in _KIT:
+        binding=kit/'runtime_binding.pyc'
+        trust={'__name__':'runtime_binding','__file__':str(binding)}
+        exec(SourcelessFileLoader('runtime_binding',str(binding)).get_code('runtime_binding'),trust)
+        record=trust['discover'](base)
+        if record:
+            if record['abi']!='%d%d'%sys.version_info[:2]:raise RuntimeFault('ABI_MISMATCH')
+            digest=record['relay']
+            version=record['version']
+            relay=base/'clients'/digest/'runtime_link.pyc'
+            pin=dict(pin,manifest=record['manifest'])
+    root=base/version
     if not root.exists():
         raise RuntimeFault('ENGINE_MISSING')
     ns['safe'](base)
     ns['check'](root,pin)
-    exe=ns['verify_host']()
+    local=ns.get('standalone') if sys.platform=='darwin' else None
+    exe=(local and local(base,sys.executable)) or ns['verify_host']()
     if not exe.samefile(sys.executable):
         raise RuntimeFault('ISOLATED_HOST_REQUIRED')
-    return kit,exe,root
+    return relay,digest,exe,root
 
 
 def _open_example(role='example'):
@@ -324,17 +347,17 @@ def _open_example(role='example'):
     from contextlib import contextmanager
     @contextmanager
     def session():
-        kit,exe,root=_verified_environment()
+        relay,digest,exe,root=_verified_environment()
         env={k:v for k,v in os.environ.items() if k.upper() in
              ('HOME','USERPROFILE','LOCALAPPDATA','APPDATA','TEMP','TMP','TMPDIR','SYSTEMROOT')}
         env['PATH']=os.path.join(os.environ['SystemRoot'],'System32') if os.name=='nt' else '/usr/bin:/bin'
-        cmd=[exe,'-ISB','-X','pycache_prefix=/dev/null',kit/'runtime_link.pyc',root,role]
+        cmd=[exe,'-ISB','-X','pycache_prefix=/dev/null',relay,root,role]
         with subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                               stderr=subprocess.DEVNULL,env=env,cwd=root,close_fds=True) as p:
             try:
                 with Client(p.stdout,p.stdin) as api:
                     _check(api.info['version']==root.name and api.info['devices']==0)
-                    _check(api.info['release']=='dev.omni.'+role+'/1.0.0/'+_KIT['runtime_link.pyc'])
+                    _check(api.info['release']=='dev.omni.'+role+'/1.0.0/'+digest)
                     yield api
             finally:
                 if not p.stdin.closed:
@@ -358,7 +381,9 @@ def reader():
 
 class ChannelStream:
     """One explicit native host grant. No queues, background tasks or persistence."""
-    def __init__(self, client, token, sites, minimum):
+    def __init__(self, client, token, sites, minimum, window_ms=1000):
+        _check(type(window_ms) is int and 20<=window_ms<=1000)
+        self.window_ms=window_ms
         self.client, self.token = client, token
         self.sites, self.minimum = sites, minimum
         self.binding, self.cursor = None, -1
@@ -376,11 +401,14 @@ class ChannelStream:
                and data['cursor']>self.cursor and type(data['timestamp']) in (int,float)
                and math.isfinite(data['timestamp']))
         binding = data['source'], data['epoch'], hz
-        _check(self.binding in (None, binding))
+        _check(hz*self.window_ms%1000==0)
+        count=hz*self.window_ms//1000
+        _check(self.binding in (None, binding) and
+               (self.binding is None or data['cursor']==self.cursor+count))
         samples = data['samples']
         _check(type(samples) is dict and set(samples)==set(self.sites))
         for values in samples.values():
-            _check(type(values) is list and len(values)==hz and
+            _check(type(values) is list and len(values)==count and
                    all(type(v) in (int,float) and math.isfinite(v) for v in values))
         self.binding, self.cursor = binding, data['cursor']
         return data

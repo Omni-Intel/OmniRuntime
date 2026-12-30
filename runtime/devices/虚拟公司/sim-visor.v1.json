@@ -1,0 +1,21 @@
+{
+  "schema": "omni.device-profile/1",
+  "company": "虚拟公司",
+  "version": 1,
+  "id": "omni.simulated.visor.v1",
+  "brand": "Omni",
+  "model": "头显",
+  "category": "synthetic",
+  "hz": 250,
+  "channels": 4,
+  "sites": {
+    "CH1": "Fp1",
+    "CH2": "Fp2",
+    "CH3": "F7",
+    "CH4": "F8"
+  },
+  "reference": "device",
+  "mapping": "虚拟布局，非实物接线。",
+  "source": "runtime_sources",
+  "device_id": "sim-visor"
+}

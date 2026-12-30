@@ -25,7 +25,7 @@ def check(path,pin):
     raw=manifest.read_bytes()
     if sha(raw)!=pin['manifest']:raise ValueError('版本清单不符，保留原有安装')
     doc=json.loads(raw)
-    if (doc['version'],doc['protocol'])!=(VERSION,LOCK['protocol']):raise ValueError('接口不兼容')
+    if (doc['version'],doc['protocol'])!=(path.name,LOCK['protocol']):raise ValueError('接口不兼容')
     files=doc['files'].copy()
     for p in path.rglob('*'):
         safe(p)
@@ -96,3 +96,26 @@ def verify_host(path=None):
         return ns['discover_python']()
     if sys.platform=='darwin':return mac_host()
     raise RuntimeError('需要 Apple 芯片 Mac 或 Windows x64')
+
+def standalone(base,exe):
+    host=base/'host-cpython-3.12.16-macos-arm64-608715a98474'
+    expected=host/'bin/python3.12'
+    if Path(exe)!=expected:return None
+    safe(host)
+    records=[]
+    for p in host.rglob('*'):
+        name=p.relative_to(host).as_posix()
+        if p.is_symlink():
+            target=os.readlink(p)
+            if '/' in target or target in ('.','..'):raise ValueError('invalid local link')
+            item='link:'+target
+        else:
+            safe(p)
+            if p.is_dir():item='dir'
+            elif p.is_file() and p.stat().st_nlink==1:item=sha(p.read_bytes())
+            else:raise ValueError('invalid host file')
+        records.append((name+'\0'+item+'\0').encode())
+    if len(records)!=1917 or sha(b''.join(sorted(records)))!='81975b910198f3522323da2e238bc9885028147d327d66f416528d01978378d5':
+        raise ValueError('host inventory mismatch')
+    system(['/usr/bin/codesign','--verify','--strict','--all-architectures',str(expected)])
+    return expected

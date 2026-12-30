@@ -1,0 +1,33 @@
+{
+  "schema": "omni.device-profile/1",
+  "company": "虚拟公司",
+  "version": 1,
+  "id": "omni.simulated.virtual2.v1",
+  "brand": "Omni",
+  "model": "脑电帽 · 16 导",
+  "category": "synthetic",
+  "hz": 500,
+  "channels": 16,
+  "sites": {
+    "CH1": "Fp1",
+    "CH2": "Fp2",
+    "CH3": "C3",
+    "CH4": "C4",
+    "CH5": "P3",
+    "CH6": "P4",
+    "CH7": "O1",
+    "CH8": "O2",
+    "CH9": "F3",
+    "CH10": "F4",
+    "CH11": "Fz",
+    "CH12": "Cz",
+    "CH13": "Pz",
+    "CH14": "T7",
+    "CH15": "T8",
+    "CH16": "Oz"
+  },
+  "reference": "device",
+  "mapping": "虚拟布局，非实物接线。",
+  "source": "runtime_sources",
+  "device_id": "virtual2"
+}

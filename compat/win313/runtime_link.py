@@ -930,7 +930,10 @@ class ApplicationAPI:
             # This SDK walkthrough cannot claim a product identity or obtain BLE.
             check(op not in ('forget','history','confirm.mapping'),'NOT_AUTHORIZED')
             if op=='connect':
-                check(key in ('virtual','virtual2','musmet'),'NOT_AUTHORIZED')
+                profiles=self.host.command('capabilities')['profiles']
+                check(key=='musmet' or any(r.get('category')=='synthetic' and
+                      r.get('device_id')==key and re.fullmatch(r'virtual2?|sim-[a-z0-9][a-z0-9-]{0,23}',key)
+                      for r in profiles),'NOT_AUTHORIZED')
             if op=='app':
                 check(key==EXAMPLE,'IDENTITY_MISMATCH')
         if op=='health':
@@ -970,8 +973,11 @@ class ApplicationAPI:
                     check(access.consented and access.trusted() and access.foreground(),'NOT_AUTHORIZED')
                     self.partner.approve('连接本次选择的真实设备 '+key[-5:]+' 并查看通道质量')
                 if self.partner and not key.startswith('ble-'):
-                    self.partner.approve('本次使用'+{'virtual':'随机模拟 A','virtual2':'随机模拟 B',
-                                               'musmet':'公开回放'}[key]+'并查看通道质量')
+                    labels={r['device_id']:'虚拟 · '+r['model'] for r in self.host.command('capabilities')['profiles']
+                            if r.get('category')=='synthetic' and r.get('device_id')}
+                    labels['musmet']='公开回放'
+                    check(key in labels,'UNSUPPORTED')
+                    self.partner.approve('本次使用'+labels[key]+'并查看通道质量')
         if op in ('event','allow','begin','end'):
             self.identity(key)
             if op=='allow':

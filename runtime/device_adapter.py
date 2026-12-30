@@ -15,13 +15,13 @@ def release_hashes():
     context=ssl.create_default_context(cafile='/etc/ssl/cert.pem' if sys.platform=='darwin' else None)
     conn=http.client.HTTPSConnection('raw.githubusercontent.com',timeout=7,context=context)
     try:
-        conn.request('GET','/Omni-Intel/OmniRuntime/main/hosts/2026.12.29.7.json')
+        conn.request('GET','/Omni-Intel/OmniRuntime/main/hosts/2026.12.30.1.json')
         resp=conn.getresponse()
         if resp.status!=200:raise HostUnavailable()
         raw=resp.read(4097)
         if len(raw)>4096:raise HostUnavailable()
         info=json.loads(raw)
-        if set(info)!={'version','mac','cdhash','windows','desktop'} or info['version']!='2026.12.29.7':
+        if set(info)!={'version','mac','cdhash','windows','desktop'} or info['version']!='2026.12.30.1':
             raise HostUnavailable()
         for k in ('mac','windows','desktop','cdhash'):
             if not re.fullmatch('[a-f0-9]{40}' if k=='cdhash' else '[a-f0-9]{64}',info[k]):

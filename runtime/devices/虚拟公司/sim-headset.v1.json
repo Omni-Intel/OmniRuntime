@@ -1,0 +1,31 @@
+{
+  "schema": "omni.device-profile/1",
+  "company": "虚拟公司",
+  "version": 1,
+  "id": "omni.simulated.headset.v1",
+  "brand": "Omni",
+  "model": "干电极头架",
+  "category": "synthetic",
+  "hz": 250,
+  "channels": 14,
+  "sites": {
+    "CH1": "AF3",
+    "CH2": "F7",
+    "CH3": "F3",
+    "CH4": "FC5",
+    "CH5": "T7",
+    "CH6": "P7",
+    "CH7": "O1",
+    "CH8": "O2",
+    "CH9": "P8",
+    "CH10": "T8",
+    "CH11": "FC6",
+    "CH12": "F4",
+    "CH13": "F8",
+    "CH14": "AF4"
+  },
+  "reference": "device",
+  "mapping": "虚拟布局，非实物接线。",
+  "source": "runtime_sources",
+  "device_id": "sim-headset"
+}

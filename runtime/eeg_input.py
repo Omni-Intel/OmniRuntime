@@ -1,6 +1,7 @@
 """Omni input v1: portable requirements, session-local channel evidence."""
 import json
 import math
+from functools import lru_cache
 from pathlib import Path
 
 DEFAULT = dict(schema='omni.input.v1', mode='all', regions=[], min_hz=1, reference=None)
@@ -20,6 +21,22 @@ def text(value):
     return isinstance(value, str) and 0 < len(value) <= 64 and value == value.strip() and value.isprintable()
 
 
+@lru_cache(maxsize=1)
+def _synthetic_sites():
+    # The signed device catalog, not the number of channels, defines local
+    # sensor labels. These labels are not a physical wiring or a scalp atlas.
+    from device_profiles import synthetic_devices
+    return frozenset(site for doc in synthetic_devices().values() for site in doc['sites'].values())
+
+
+def _known(site):
+    if not isinstance(site, str) or not site.isascii():
+        return False
+    if site in SITES or site in _synthetic_sites():
+        return True
+    return site == site.upper() and any(site == name.upper() for name in (*SITES, *_synthetic_sites()))
+
+
 def validate(spec):
     require(isinstance(spec, dict) and set(spec) == set(DEFAULT) and spec['schema'] == DEFAULT['schema'],
             '需要完整的 omni.input.v1 声明')
@@ -34,8 +51,8 @@ def validate(spec):
         labels.add(g['region'])
         require(isinstance(g['sites'], list) and g['sites'], '缺少电极位置')
         for site in g['sites']:
-            require(site in SITES and site not in seen, '未知或重复电极位置 '+str(site))
-            seen.add(site)
+            require(_known(site) and site.upper() not in seen, '未知或重复电极位置 '+str(site))
+            seen.add(site.upper())
     return spec
 
 
@@ -46,7 +63,9 @@ def load(path):
 
 
 def layout(names, sites, reference, evidence):
-    require(isinstance(sites, dict) and all(k in SITES and text(v) and v in names for k,v in sites.items()),
+    allowed = _synthetic_sites() if evidence == 'synthetic' else SITES
+    require(isinstance(sites, dict) and all(k in allowed and text(v) and v in names for k,v in sites.items())
+            and len({k.upper() for k in sites}) == len(sites),
             '请检查电极名和本次实际通道名')
     require(len(set(names)) == len(names) and len(set(sites.values())) == len(sites), '禁止同一通道绑定多个位置')
     require(reference is None or text(reference), '参考方式无效')
@@ -70,9 +89,10 @@ def bind(spec, frame):
     profile = layout(names, meta.get('sites'), meta.get('reference'), meta['evidence'])
     require(spec['reference'] in (None, profile['reference']), '参考方式不匹配或未确认')
     positions = [s for group in spec['regions'] for s in group['sites']]
-    missing = [s for s in positions if s not in profile['sites']]
+    slots = {s.upper(): name for s, name in profile['sites'].items()}
+    missing = [s for s in positions if s.upper() not in slots]
     require(not missing, '缺少采集位置 '+', '.join(missing))
-    selected = [profile['sites'][s] for s in positions] or list(names)
+    selected = [slots[s.upper()] for s in positions] or list(names)
     indices = [names.index(n) for n in selected]
     result = dict(frame, names=selected, positions=positions, montage=profile)
     for field in ('rows','flags'):

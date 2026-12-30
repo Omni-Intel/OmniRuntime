@@ -23,10 +23,9 @@ import threading
 import time
 
 WIN = sys.platform == 'win32'
-V = '2026.12.29.7'
+V = '2026.12.30.1'
 LINK = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-MANIFEST = ('157400c03bf2ebd0e47d7615057c0e4b64e5c6c3ccdf73ef64cd00388d6bda14' if WIN
-            else 'a54e8ed47f2afd8884049a3ebb5b0a9c495682c29b39ca0a0d49bccc46270544')
+MANIFEST = 'ff45c07b0a20e8fc1100b93c6588f6aa1b78a19e29ebe3e2fc2cbf80a501f596'
 BASE = (Path(os.environ['LOCALAPPDATA']) if WIN else Path.home()/'Library/Application Support')/'OmniRuntime'
 ROOT = BASE/V
 STATE = BASE/'service'
@@ -50,7 +49,8 @@ def ordinary(path):
 
 def check_install(full=False):
     require(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode)
-    require(sys.platform in ('darwin', 'win32') and sys.version_info[:2] == (3,12))
+    require(sys.platform == 'darwin' and os.uname().machine == 'arm64' and
+            sys.implementation.name == 'cpython' and sys.version_info[:2] == (3,12))
     require(ROOT == Path(sys.argv[1]) and ordinary(BASE) and ordinary(ROOT))
     m = ROOT/'runtime.json'
     require(ordinary(m) and hashlib.sha256(m.read_bytes()).hexdigest() == MANIFEST)
@@ -701,9 +701,12 @@ class ChannelLease:
         ttl=params['ttl_seconds']
         check(type(ttl) is int and 1<=ttl<=300)
         spec=params['input']
-        check(type(spec) is dict and set(spec)=={'sites','minHz','unit','reference','quality'})
+        fields={'sites','minHz','unit','reference','quality'}
+        check(type(spec) is dict and fields<=set(spec)<=fields|{'window_ms'})
+        self.window_ms=spec.get('window_ms',1000)
+        check(type(self.window_ms) is int and 20<=self.window_ms<=1000)
         sites=spec['sites']
-        check(type(sites) is list and 1<=len(sites)<=8 and
+        check(type(sites) is list and 1<=len(sites)<=64 and
               all(type(k) is str and re.fullmatch('[A-Z][A-Z0-9]{0,11}',k) for k in sites)
               and len(set(sites))==len(sites))
         check(type(spec['minHz']) is int and 50<=spec['minHz']<=1000)
@@ -754,6 +757,12 @@ class ChannelLease:
                           'MAPPING_REQUIRED')
                     hz=mon.hz
                     check(type(hz) is int and self.minimum<=hz<=1000 and hz==state['hz'],'INCOMPATIBLE')
+                    # Exact integral sample count at the actual device rate.
+                    # No time-to-sample rounding, interpolation or resampling.
+                    product=hz*self.window_ms
+                    check(product%1000==0,'INCOMPATIBLE')
+                    count=product//1000
+                    check(1<=count<=hz and count*len(self.sites)<=8192,'INCOMPATIBLE')
                     binding=(stream,mon.epoch,source,hz,tuple(mon.names),tuple(sorted(mapping.items())),
                              layout.get('reference'))
                     if not start:
@@ -762,7 +771,7 @@ class ChannelLease:
                         self.binding=binding
                         self.after=mon.cursor
                         return
-                    check(mon.cursor>=self.after+hz,'NO_NEW_EVENT')
+                    check(mon.cursor>=self.after+count,'NO_NEW_EVENT')
                     quality={r['name']:r for r in state['channels']}
                     indices={}
                     for site in self.sites:
@@ -771,15 +780,31 @@ class ChannelLease:
                         check(row.get('valid') is True and row.get('quality') in ('良好','一般') and
                               (row.get('site') or '').upper()==site,'QUALITY_INSUFFICIENT')
                         indices[site]=mon.names.index(name)
-                    f=mon.read(mon.epoch,mon.cursor-hz)
-                    check(not f['stale'] and len(f['rows'])==hz and f['epoch']==mon.epoch and
-                          f['cursor']==mon.cursor and f['names']==mon.names,'STALE')
-                    samples={s:[float(r[i]) for r in f['rows']] for s,i in indices.items()}
+                    # Scope retains at most five seconds. Read exactly from the
+                    # lease cursor, never silently jump to the newest window.
+                    # Scope.read clamps old cursors, so verify full coverage.
+                    end=self.after+count
+                    check(mon.cursor-len(mon.samples)<=self.after<=mon.cursor and
+                          end<=mon.cursor,'STALE')
+                    f=mon.read(mon.epoch,self.after)
+                    check(not f['stale'] and len(f['rows'])==mon.cursor-self.after and
+                          f['epoch']==mon.epoch and f['cursor']==mon.cursor and
+                          f['names']==mon.names,'STALE')
+                    rows=f['rows'][:count]
+                    check(len(rows)==count,'STALE')
+                    # Timestamp is an estimated Unix end time: latest arrival
+                    # time minus the queued sample interval (not a hardware clock).
+                    def age():
+                        return time.monotonic()-mon.at+(mon.cursor-end)/hz
+                    check(0<=age()<=1.0,'STALE')
+                    samples={s:[float(r[i]) for r in rows] for s,i in indices.items()}
                     check(all(math.isfinite(v) for values in samples.values() for v in values),'QUALITY_INSUFFICIENT')
                     check(time.monotonic()<self.until,'EXPIRED')
-                    self.after=mon.cursor
-                    return dict(source=source,epoch=str(mon.epoch),cursor=mon.cursor,
-                                timestamp=time.time()-(time.monotonic()-mon.at),hz=hz,unit='uV',
+                    age_seconds=age()
+                    check(0<=age_seconds<=1.0,'STALE')
+                    self.after=end
+                    return dict(source=source,epoch=str(mon.epoch),cursor=end,
+                                timestamp=time.time()-age_seconds,hz=hz,unit='uV',
                                 reference='device',quality='valid',samples=samples)
 
 
@@ -1050,7 +1075,10 @@ class ApplicationAPI:
             # This SDK walkthrough cannot claim a product identity or obtain BLE.
             check(op not in ('forget','history','confirm.mapping'),'NOT_AUTHORIZED')
             if op=='connect':
-                check(key in ('virtual','virtual2','musmet'),'NOT_AUTHORIZED')
+                profiles=self.host.command('capabilities')['profiles']
+                check(key=='musmet' or any(r.get('category')=='synthetic' and
+                      r.get('device_id')==key and re.fullmatch(r'virtual2?|sim-[a-z0-9][a-z0-9-]{0,23}',key)
+                      for r in profiles),'NOT_AUTHORIZED')
             if op=='app':
                 check(key==EXAMPLE,'IDENTITY_MISMATCH')
         if op=='health':
@@ -1073,7 +1101,9 @@ class ApplicationAPI:
                         raw_eeg=False,requires_physical_consent=True)
             if self.channel_host:
                 result['channels']=dict(capability='channels.local',version='1.0',unit='uV',
-                    reference='device',window_ms=1000,max_sites=8,max_hz=1000,
+                    reference='device',window_ms=1000,window_ms_configurable=True,
+                    window_ms_min=20,window_ms_max=1000,window_exact_samples=True,
+                    stream_policy='contiguous',max_sites=64,max_hz=1000,max_samples_per_frame=8192,
                     max_ttl_seconds=300,permission='explicit',source_selection='user',
                     status_method='devices.status',requires_confirmed_mapping=True,
                     raw_by_default=False)
@@ -1104,8 +1134,11 @@ class ApplicationAPI:
                     check(access.consented and access.trusted() and access.foreground(),'NOT_AUTHORIZED')
                     self.partner.approve('连接本次选择的真实设备 '+key[-5:]+' 并查看通道质量')
                 if self.partner and not key.startswith('ble-'):
-                    self.partner.approve('本次使用'+{'virtual':'随机模拟 A','virtual2':'随机模拟 B',
-                                               'musmet':'公开回放'}[key]+'并查看通道质量')
+                    labels={r['device_id']:'虚拟 · '+r['model'] for r in self.host.command('capabilities')['profiles']
+                            if r.get('category')=='synthetic' and r.get('device_id')}
+                    labels['musmet']='公开回放'
+                    check(key in labels,'UNSUPPORTED')
+                    self.partner.approve('本次使用'+labels[key]+'并查看通道质量')
         if op in ('event','allow','begin','end'):
             self.identity(key)
             if op=='allow':

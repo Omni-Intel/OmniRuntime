@@ -9,6 +9,7 @@ import secrets
 import threading
 import time
 from broker import KEY, PROTOCOL
+from runtime_sources import SYNTHETIC
 
 
 class LocalSession:
@@ -30,7 +31,7 @@ class LocalSession:
         with self.lock:
             if (self.closed or not self.verify_peer(self.sock)
                     or token != self.token or identity != self.client.name
-                    or self.client.device != device or device not in ('virtual','virtual2')
+                    or self.client.device != device or device not in SYNTHETIC
                     or not 0 < seconds <= 900 or not scopes
                     or set(scopes) - {'control','quality'}):
                 raise PermissionError()
@@ -62,9 +63,9 @@ class LocalSession:
                     or actor!=self.client.name):
                 raise PermissionError()
             self.sequence = seq
-            if op=='select' and source in ('virtual','virtual2'):
+            if op=='select' and isinstance(source,str) and source in SYNTHETIC:
                 self._revoke()
-                return bool(self.client.command('select',source)['ready'])
+                return bool(self.client.command('select',source)['connected'])
             if not source or source!=self.client.device:
                 raise PermissionError()
             if op=='disconnect':

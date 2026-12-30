@@ -1,69 +1,33 @@
-# OmniRuntime 2026.12.29.7 · 本机设备组件
+# OmniRuntime · 本机设备 SDK 与标准 API 1.0
 
-[下载 Wave](https://wave-test.aicompare.club/store) 或 [复制 Omni EEG Skill 安装指令](https://github.com/Omni-Intel/OmniSkill#readme)。首次使用时，应用会检查并准备匹配的组件。同一系统用户的多个应用共用采集服务，已有采集不会被强行中断。
+## 2026.12.30.1 — Mac ARM64 同事内测候选
 
-- [设备组件包](https://github.com/Omni-Intel/OmniRuntime/releases/download/v2026.12.29.7/OmniRuntime-2026.12.29.7.zip) 供应用自动校验和加载，无需手动解压或运行安装助手。
-- [API 1.0 开发包 preview.4](https://github.com/Omni-Intel/OmniRuntime/releases/download/v2026.12.29.7/OmniRuntime-API-1.0-preview.4.zip) 供开发者接入，解压后先读 GUIDE.md。
-- Apple 芯片 Mac 使用 CPython 3.12，Windows x64 支持 CPython 3.12 和 3.13。首次准备需要联网获取已锁定的依赖。
+这是内部试用技术预览，不是正式生产发行。用户打开普通 Wave 时会先验证并复用本机已有的可信兼容 Runtime；如果尚未安装，Wave 可使用自身随包的已验证安装器。Skill 和其他已适配宿主可在用户确认后自动从同一官方渠道取得安装器。不需要手动下载 Python、手工解压 Runtime 或重复安装。
 
-## 连接设备
+- [Mac ARM64 内测发行](https://github.com/Omni-Intel/OmniRuntime/releases/tag/v2026.12.30.1)
+- [自动安装签发清单](https://github.com/Omni-Intel/OmniRuntime/releases/latest/download/omni-runtime-api1-mac-arm64.json)
+- [对应 Mac 安装器归档（供可信宿主自动校验）](https://github.com/Omni-Intel/OmniRuntime/releases/download/v2026.12.30.1/OmniRuntime-2026.12.30.1-mac-arm64.zip)
+- [OmniSkill](https://github.com/Omni-Intel/OmniSkill)
 
-在 Wave 前台主动搜索蓝牙设备。首次搜索需要联网核对[本版本的 Wave 文件摘要](https://github.com/Omni-Intel/OmniRuntime/blob/main/hosts/2026.12.29.7.json)。如果网络中断或客户端版本不匹配，搜索将停止。请检查网络、确认打开的是配套 Wave，再重试。
+上述新发行链接需在 GitHub 内测资产实际发布后才可用。当前签发清单于北京时间 2027-01-06 12:47:32 失效；过期后首次准备将安全拒绝，已安装且验证兼容的本机服务可继续复用。本版使用临时内部签发、公证尚未完成。Windows 未签发安装器，暂不提供 Windows 安装下载；仅支持 Apple 芯片 Mac 内测。真实硬件映射和物理双人公平性尚未实机验收，双人完整稳定性未通过，完整用户旅程未完成。
 
-搜索不会自动连接。请核对设备型号与标识，主动选择并确认连接，按系统提示授予蓝牙权限。Wave 的设备搜索不依赖发行证书，仍须校验宿主文件和系统权限。请保留系统安全保护。Windows 实机全流程和真实蓝牙设备连接仍待验证。
+本机共享 Runtime 按 API 1.0 和实际能力协商，而非强推发行号。设备由用户主动选择，已认证真实数据必须符合实际设备映射与授权；20 种合成设备布局和独立 MUSMET 公开回放不是真实硬件。回放未核实点位，不可作为任意原始 EEG 流使用。离线、无权限、未映射、过期、签名/完整性失败或不兼容均安全拒绝，绝不自动切换数据源、冒充硬件或打断其他应用的活动连接。原始脑电默认留在本机。
 
-虚拟设备和公开回放由用户主动选择。同一系统用户下的本机应用可读取已共享设备的指标。原始脑电留在本机，游戏控制需要单独授权。停止采集即可结束共享。请勿向助手提供真实脑电、个人资料或公司文件。
+- [API 1.0 说明](docs/API.md)
+- [本机 API 绑定与发布边界](client/API-BINDING.md)
+- [设备映射与模拟布局说明](client/DEVICE-LAYOUTS.md)
+- [本机原始通道权限与订阅](client/CHANNELS.md)
+- [安装通道契约](installer/latest/README.md)
 
-公开回放署名见包内 dist/musmet/manifest.json。R. Ortner & Guger Technologies (Austria), MUSMET - Multimodal dataset in VR, https://doi.org/10.5281/zenodo.18642655 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ （截取 60 秒供回放）
+## 工件校验
 
-## SHA-256
+| 内测资产 | SHA-256 | 大小（字节） |
+|---|---|---:|
+| OmniRuntime-2026.12.30.1-mac-arm64.zip | ebc7673c414ef831b1eecce001fa6790b51cdc303336fdb3633262623ef79acd | 39311894 |
+| omni-runtime-api1-mac-arm64.json | 51edd26d578c1d98ab033c37eab641a7fe528c06c9a4fa94f47bfed9c32ef6ca | 1052 |
 
-```text
-c50996f7a3c29d342ecd14bc6201e0e7d7963658043341ec6a6b70d6483f8e47  OmniRuntime-2026.12.29.7.zip
-c836c1bae69bb28c80d204745a8161d90de70743dad6e7b01638c04f0216452c  OmniRuntime-API-1.0-preview.4.zip
-```
+历史 .7 的发版工件与其原校验值保留：[历史发行](https://github.com/Omni-Intel/OmniRuntime/releases/tag/v2026.12.29.7)。不要用旧包替代当前签发内测安装器。
 
-# OmniRuntime API 1.0 preview.4
+源代码是已审源文件的公开快照；不含内部测试报告、私钥、数据、第三方依赖二进制和生成工件。详见 [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json)。本仓公开不等同于授予第三方额外许可，独立许可证说明保持不变；源快照不能直接保证重新构建出精确发布工件。
 
-本地应用可读取当前系统用户主动共享的设备指标。主程序负责设备操作和界面，SDK 仅连接已经安装的 OmniRuntime 2026.12.29.7。此开发包没有安装向导，不包含解释器或硬件驱动，不会自动采集。
-
-## 选择与已安装组件匹配的目录
-
-- Apple 芯片 Mac 和 Windows x64 的 CPython 3.12 使用本目录。
-- Windows x64 的 CPython 3.13 使用子目录 cp313。两种 Windows 解释器并存时，请使用当前已安装引擎对应的版本。
-- 保持整个目录的原始文件名。先用官方发布记录中的摘要核对下载包，再检查 SHA256SUMS。运行环境应来自可验证的 Python Software Foundation 发行版。不要关闭系统防护。
-
-使用受信任的宿主以 Python 隔离模式加载匹配目录中的 omni.pyc。示例命令供接入开发者验证。请以已确认的解释器绝对路径代替 python。
-
-```text
-python -ISB example.pyc verify
-python -ISB example.pyc status
-python -ISB example.pyc play
-```
-
-verify 只校验开发包，status 连接本机引擎且不选设备。play 仅在手动选择虚拟源并明确授权后读取本次模拟控制事件，结束后释放连接。缺少或损坏配套引擎时，请通过使用相同版本锁的宿主正常准备组件，保留其他应用状态。不要把包文件手动解压到运行目录。
-
-## 在应用内读取
-
-```python
-# 经宿主校验并导入 omni 后，在应用会话内执行。
-with omni.reader() as api:
-    choices = api.available_devices()
-    # 应用展示 choices，等待用户明确选择与确认。不可默认选第一项。
-    device_id = choose_and_confirm(choices)
-    if device_id:
-        api.connect(device_id)
-        show_quality(api.quality())
-```
-
-choose_and_confirm 和 show_quality 由宿主提供。空列表表示没有已共享来源。重新搜索或重开会话时清空选择。读取已有指标无需预登记应用。需要持续指标时可在确认后调用 api.follow(device_id) 并持续轮询返回的订阅 next()。CALIBRATING、NO_NEW_EVENT 时等待新样本，不沿用旧值。断开、过期、拒识、权限变化时清屏并关闭订阅。
-
-控制事件单独按应用和会话授权，不得借用其他应用授权。读取端不启动蓝牙扫描或硬件采集。对真实设备的连接必须由支持该硬件的宿主在用户主动选择后发起，受操作系统权限和点位核验限制。不得把模拟或回放数据标为真人读数。原始信号留在本机。此包未提供独立硬件控制界面或诊断结论。
-
-## 开发分支 · 随应用分发模型
-
-应用负责让用户选择设备、确认连接与本地使用范围。Runtime 按真实映射提供所选通道的时间、质量、采样率和微伏样本。计算规则和权重由应用携带，受限宿主在本机解释执行。旧版控制事件继续供 v1 作品使用。公开 preview.4 尚不含此扩展，接入条件、订阅和撤销见[候选 SDK 指南](client/GUIDE.md)。
-
-## 作者自编应用 · Mac 内部候选
-
-[虚拟信号接口](client/SIGNALS.md)让应用声明所需通道或点位、最低频率和收包节奏。开发者在自己的项目中编写页面、交互、推理、处理窗口和素材加载代码。预览宿主只在用户主动选择和授权后投递模拟信号。该能力随候选 Wave 提供，未发布到前述下载链接。
+公开回放署名：R. Ortner & Guger Technologies (Austria), MUSMET - Multimodal dataset in VR, https://doi.org/10.5281/zenodo.18642655 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ （截取 60 秒供回放，转换与来源记录在工件中）。

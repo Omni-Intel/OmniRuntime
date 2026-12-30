@@ -1,27 +1,31 @@
 """Reproducible synthetic signals, never human state estimates."""
 import math
 import random
+import device_profiles
+import eeg_input
 import signal_io
 from starter import TAGS
 
 SCENES = ('normal', 'alpha', 'beta', 'poor', 'dropout', 'disconnect', 'reconnect') + tuple(TAGS)
-PRESETS = {'omni-8ch': (8, 250), 'headband': (2, 256), 'cyton': (8, 250)}
+SYNTHETIC = device_profiles.synthetic_devices()
+# Legacy CLI presets remain explicit. Only registry IDs can be selected in the hub.
+PRESETS = {'headband': (2, 256), 'cyton': (8, 250)}
+PRESETS.update({key: (doc['channels'],doc['hz']) for key,doc in SYNTHETIC.items()})
+PRESETS['omni-8ch'] = PRESETS['virtual']
 
 
 def virtual_names(preset):
     return [f'CH{k+1}' for k in range(PRESETS[preset][0])]
 
 
-def virtual_layout(names):
-    """Synthetic device declaration only. Never apply this to hardware or recordings of people."""
-    if names==virtual_names('omni-8ch'):
-        import device_profiles as profiles
-        spec=profiles.get(profiles.SIMULATED)
-        return dict(sites={v:k for k,v in spec['sites'].items()},reference=spec['reference'],evidence='synthetic')
-    positions='Fp1 Fp2 C3 C4 P3 P4 O1 O2 F3 F4 T7 T8 P7 P8 Fz Cz'.split()
-    from eeg_input import SITES
-    positions.extend(site for site in SITES if site not in positions)
-    return dict(sites=dict(zip(positions,names)),reference=None,evidence='synthetic')
+def virtual_layout(device_id):
+    """Bind only the selected synthetic profile, in generated sample order."""
+    spec = SYNTHETIC[device_id]
+    names = virtual_names(device_id)
+    declared = spec['sites']
+    if set(declared) != set(names) or len(set(declared.values())) != len(names):
+        raise ValueError('合成设备的通道和点位必须逐一对应')
+    return eeg_input.layout(names, {declared[k]:k for k in names}, spec['reference'], 'synthetic')
 
 
 def window(preset, scene, seed):

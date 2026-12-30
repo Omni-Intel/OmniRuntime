@@ -1,0 +1,18 @@
+{
+  "schema": "omni.device-profile/1",
+  "company": "虚拟公司",
+  "version": 1,
+  "id": "omni.simulated.forehead.v1",
+  "brand": "Omni",
+  "model": "额贴",
+  "category": "synthetic",
+  "hz": 250,
+  "channels": 1,
+  "sites": {
+    "CH1": "Fpz"
+  },
+  "reference": "device",
+  "mapping": "虚拟布局，非实物接线。",
+  "source": "runtime_sources",
+  "device_id": "sim-forehead"
+}

@@ -4,7 +4,7 @@
   "version": 1,
   "id": "omni.simulated.8.game-v1",
   "brand": "Omni",
-  "model": "Virtual 8",
+  "model": "脑电帽 · 8 导",
   "category": "synthetic",
   "hz": 250,
   "channels": 8,
@@ -18,7 +18,8 @@
     "CH7": "O1",
     "CH8": "O2"
   },
-  "reference": null,
-  "mapping": "only for game profile, synthetic",
-  "source": "runtime_view.Sources / runtime_sources.window"
+  "reference": "device",
+  "mapping": "虚拟布局，非实物接线。",
+  "source": "runtime_sources",
+  "device_id": "virtual"
 }

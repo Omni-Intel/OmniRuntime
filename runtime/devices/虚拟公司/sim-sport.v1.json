@@ -1,0 +1,21 @@
+{
+  "schema": "omni.device-profile/1",
+  "company": "虚拟公司",
+  "version": 1,
+  "id": "omni.simulated.sport.v1",
+  "brand": "Omni",
+  "model": "运动发带",
+  "category": "synthetic",
+  "hz": 250,
+  "channels": 4,
+  "sites": {
+    "CH1": "AF7",
+    "CH2": "AF3",
+    "CH3": "AF4",
+    "CH4": "AF8"
+  },
+  "reference": "device",
+  "mapping": "虚拟布局，非实物接线。",
+  "source": "runtime_sources",
+  "device_id": "sim-sport"
+}

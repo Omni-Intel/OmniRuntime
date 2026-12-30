@@ -27,11 +27,11 @@ def health(root,exe):
   cache=P(d)/'empty-cache'
   cache.mkdir(mode=0o700)
   with sp.Popen([exe,'-ISB','-X','pycache_prefix='+str(cache),root/'broker.pyc',P(d)/'probe'],stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.PIPE,env=env,cwd=d,creationflags=sp.CREATE_NO_WINDOW if WIN else 0) as p:
-   try:out,_=p.communicate(b'["health",""]\n["status",""]\n["event",""]\n["list",""]\n["health",""]\n',timeout=20)
+   try:out,_=p.communicate(b'["health",""]\n["status",""]\n["event",""]\n["list",""]\n["capabilities",""]\n["health",""]\n',timeout=20)
    except BaseException:p.kill();p.wait();raise
    require(not p.returncode,'组件未能启动，请检查平台环境')
-   h,r,e,l,h2=[json.loads(line)['result'] for line in out.splitlines()]
-   require(h==h2==dict(pid=p.pid,protocol=PROTO,version=V,devices=0) and r['ready'] is False and r['connected'] is False and not r['history'] and e is None and l==['virtual','virtual2','musmet'],'组件状态或权限检查未通过')
+   h,r,e,l,registry,h2=[json.loads(line)['result'] for line in out.splitlines()]
+   require(h==h2==dict(pid=p.pid,protocol=PROTO,version=V,devices=0) and r['ready'] is False and r['connected'] is False and not r['history'] and e is None and l==['virtual','virtual2',*sorted(x['device_id'] for x in registry['profiles'] if x['category']=='synthetic' and x['device_id'].startswith('sim-')),'musmet'],'组件状态或权限检查未通过')
 def acquire(f):
  for i in range(150):
   try:

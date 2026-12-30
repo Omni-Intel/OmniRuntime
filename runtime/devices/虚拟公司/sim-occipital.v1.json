@@ -1,0 +1,20 @@
+{
+  "schema": "omni.device-profile/1",
+  "company": "虚拟公司",
+  "version": 1,
+  "id": "omni.simulated.occipital.v1",
+  "brand": "Omni",
+  "model": "后枕头带",
+  "category": "synthetic",
+  "hz": 250,
+  "channels": 3,
+  "sites": {
+    "CH1": "O1",
+    "CH2": "Oz",
+    "CH3": "O2"
+  },
+  "reference": "device",
+  "mapping": "虚拟布局，非实物接线。",
+  "source": "runtime_sources",
+  "device_id": "sim-occipital"
+}

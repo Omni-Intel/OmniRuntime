@@ -30,7 +30,7 @@ def sha(path):
 def package(destination):
     with tempfile.TemporaryDirectory() as folder:
         root=Path(folder)
-        for name in ('runtime_link','python_host','trusted_host'):
+        for name in ('runtime_link','python_host','trusted_host','runtime_binding'):
             compile_one(HERE/(name+'.py'),root/(name+'.pyc'))
         for name in ('runtime-lock.json','api-1.schema.json'):
             shutil.copyfile(HERE/name,root/name)

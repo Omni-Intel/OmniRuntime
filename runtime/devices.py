@@ -1,6 +1,8 @@
 """Wave local SDK v2. Metadata only. Public dataset never treated as live input."""
 import secrets,time,threading
 import device_profiles
+import eeg_input
+import runtime_sources
 from pathlib import Path
 from runtime_signal import quality
 from emotion_studio import Recording
@@ -17,11 +19,28 @@ def clip(folder=BASE/'musmet'):
         raise ValueError('回放文件不匹配')
     return r
 
+def measured_sites(rt):
+    """Called with the monitor locked. Never infer positions from row count."""
+    scope=rt.monitor
+    mont=scope.montage or {}
+    if rt.stream.source=='virtual':
+        key=scope.synthetic_id
+        if (key not in runtime_sources.SYNTHETIC or key!=rt.preset or
+            scope.hz!=runtime_sources.SYNTHETIC[key]['hz'] or
+            scope.names!=runtime_sources.virtual_names(key) or
+            mont!=runtime_sources.virtual_layout(key)):
+            return {}
+    elif rt.stream.source=='sdk' and mont.get('evidence')=='fixed':
+        try:eeg_input.layout(scope.names,mont.get('sites'),mont.get('reference'),'fixed')
+        except ValueError:return {}
+    else:return {}
+    return {channel:site for site,channel in mont['sites'].items()}
+
 def summary(src):
     rt=src.active();scope=rt.monitor
     with scope.lock:
         f=scope.read(scope.epoch,max(0,scope.cursor-int(scope.hz or 250)),'cleaned')
-        sites={v:k for k,v in ((scope.montage or {}).get('sites') or {}).items()}
+        sites=measured_sites(rt)
         rows=quality(f.get('flags',[]),f['names'])
         status='未知' if not rows else '良好'
         for item in rows:

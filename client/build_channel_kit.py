@@ -24,7 +24,8 @@ def build(base,links,out):
             kit['api-1.schema.json']=(ROOT/'api-1.schema.json').read_bytes()
             pins={n:sha(b) for n,b in sorted(kit.items())}
             with tempfile.TemporaryDirectory() as tmp:
-                for stem in ('omni','example'):
+                for stem in ('trusted_host','runtime_binding','omni','example'):
+                    if stem=='omni':pins={n:sha(b) for n,b in kit.items()}
                     src=Path(tmp)/(stem+'.py')
                     text=(ROOT/src.name).read_text()
                     text=(text.replace('_KIT = None','_KIT = '+repr(pins)) if stem=='omni'
